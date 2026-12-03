@@ -1,0 +1,81 @@
+:root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #22c55e;
+    --accent-hover: #16a34a;
+    --on-accent: #052e16;
+    --border: #475569;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 1rem;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+h1 {
+    font-size: clamp(1.35rem, 5vw, 2rem);
+    overflow-wrap: anywhere;
+    margin-bottom: 1rem;
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+    label {
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+input {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+}
+
+button,
+    .btn {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    padding: 0.6rem 1.1rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+    button:hover,
+    .btn:hover {
+        background-color: var(--accent-hover);
+    }
+}
+
+
+

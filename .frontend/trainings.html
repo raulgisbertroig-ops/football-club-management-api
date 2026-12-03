@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootballManagementClubAPI</title>
+    <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+<header class="nav">
+    <strong>FootballManagementClubAPI</strong>
+    <nav class="navlinks">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="trainings.html">Entrenamientos</a>
+        <a href="index.html">Salir</a>
+    </nav>
+</header>
+<main class="container">
+    <h1>Entrenamientos</h1>
+    <section class="card">
+        <h2>Nueva sesión</h2>
+        <form id="trainings-form">
+            <div class="field">
+                <label for="objective">Objetivo</label>
+                <input id="objective" name="objective" type="text" required/>
+            </div>
+            <div class="field">
+                <label for="date">Fecha</label>
+                <input id="date" name="date" type="date" required/>
+            </div>
+            <button type="submit">Guardar</button>
+        </form>
+    </section>
+    <section class="card">
+        <h2>Listado</h2>
+        <div id="trainings-list" class="grid"></div>
+    </section>
+</main>
+</body>
+</html>
