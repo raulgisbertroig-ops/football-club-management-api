@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="with=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>FootballManagementClubAPI</title>
     <link rel="stylesheet" href="css/styles.css"/>
 </head>
@@ -13,15 +13,16 @@
             <form id="login-form">
                 <div class="field">
                     <label for="username">Usuario</label>
-                    <input id="username" name="username" type="text" required/>
+                    <input id="username" name="username" type="text" autocomplete="username" required/>
                 </div>
                 <div class="field">
                     <label for="password">Password</label>
-                    <input id="password" name="password" type="password" required/>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required/>
                 </div>
                 <button type="submit">Enviar</button>
             </form>
         </section>
     </main>
+    <script src="js/auth.js" defer></script>
 </body>
 </html>
