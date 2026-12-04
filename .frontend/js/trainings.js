@@ -19,7 +19,7 @@ async function loadTrainings() {
             headers: {
                 "Authorization": `Bearer ${token}`,
                 "Content-Type": "application/json",
-            }
+            },
         });
 
         // 2. Si el token expiró o no es valido, cerramos sesión limpia
@@ -37,7 +37,7 @@ async function loadTrainings() {
         const trainings = Array.isArray(data) ? data : (data.content ?? []);
 
         renderTrainings(listContainer, trainings);
-    }catch (error) {
+    } catch (error) {
         console.error("Error cargando entrenamientos:", error);
         listContainer.textContent = "No se pudieron cargar los entrenamientos. Revisa la consola o la conexión con la API.";
     }
@@ -46,26 +46,120 @@ async function loadTrainings() {
 function renderTrainings(container, trainings) {
     container.textContent = "";
 
-    if (trainings.length > 0) {
+    if (trainings.length === 0) {
         const emptyMessage = document.createElement("p");
         emptyMessage.textContent = "Todavía no hay sessiones de entrenamiento registradas.";
         container.appendChild(emptyMessage);
         return;
     }
 
-    trainings.forEach(training => {
+    trainings.forEach((training) => {
         const card = document.createElement("article");
         card.className = "card";
 
-        const tittle = document.createElement("h3");
-        tittle.textContent = training.date ?? training.sessionDate ?? "Sesión sin objetivo";
+        const title = document.createElement("h3");
+        title.textContent = training.objective ?? training.title ?? "Sesión sin objetivo";
 
         const dateEl = document.createElement("p");
         dateEl.textContent = training.date ?? training.sessionDate ?? "Sin fecha";
 
-        card.append(tittle, dateEl);
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.textContent = "Eliminar";
+        deleteBtn.addEventListener("click", () => deleteTraining(training.id));
+
+        card.append(title, dateEl, deleteBtn);
         container.appendChild(card);
     });
 }
 
-    document.addEventListener("DOMContentLoaded", loadTrainings);
+async function createTraining(event) {
+    event.preventDefault();
+
+    const token = getToken();
+    const form = event.currentTarget;
+    const submitBtn = document.getElementById("submit-btn");
+    const feedback = document.getElementById("form-feedback");
+
+    const rawDate = document.getElementById("date").value;
+    const formattedDate = rawDate.length === 16 ? `${rawDate}:00` : rawDate;
+
+    const payload = {
+        objective: document.getElementById("objective").value.trim(),
+        date: formattedDate,
+        durationMinutes: Number(document.getElementById("durationMinutes").value),
+        teamId: Number(document.getElementById("teamId").value),
+    };
+
+    submitBtn.disabled = true;
+    feedback.textContent = "Guardando sesión...";
+
+    try {
+        const response = await fetch(TRAININGS_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            logout();
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status}`);
+        }
+
+        form.reset();
+        feedback.textContent = "Sesión guardada correctamente";
+        await loadTrainings();
+    } catch (error) {
+        console.error("Error creando entrenamiento:", error);
+        feedback.textContent = "Error al guardar. Revisa los datos o que el ID de equipo exista.";
+    } finally {
+        submitBtn.disabled = false;
+    }
+}
+
+async function deleteTraining(id) {
+    const token = getToken();
+    if (!confirm("¿Eliminar esta sesión de entrenamiento?")) {
+        return;
+    }
+
+    try {
+        const response = await fetch(`${TRAININGS_ENDPOINT}/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${token}`,
+            },
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            logout();
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status}`);
+        }
+
+        await loadTrainings();
+    } catch (error) {
+        console.error("Error eliminando entrenamiento:", error);
+        alert("No se pudo eliminar la sesión.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadTrainings();
+    const form = document.getElementById("trainings-form");
+    if (form) {
+        form.addEventListener("submit", createTraining);
+    }
+});
+
+

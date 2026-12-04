@@ -25,10 +25,19 @@
                 <input id="objective" name="objective" type="text" required/>
             </div>
             <div class="field">
-                <label for="date">Fecha</label>
-                <input id="date" name="date" type="date" required/>
+                <label for="date">Fecha y hora</label>
+                <input id="date" name="date" type="datetime-local" required/>
             </div>
-            <button type="submit">Guardar</button>
+            <div class="field">
+                <label for="durationMinutes">Duración (minutos)</label>
+                <input id="durationMinutes" name="durationMinutes" type="number" min="15" max="240" value="90" required/>
+            </div>
+            <div class="field">
+                <label for="teamId">ID del Equipo</label>
+                <input id="teamId" name="teamId" type="number" min="1" value="1" required />
+            </div>
+            <button type="submit" id="submit-btn">Guardar</button>
+            <p id="form-feedback"></p>
         </form>
     </section>
     <section class="card">
