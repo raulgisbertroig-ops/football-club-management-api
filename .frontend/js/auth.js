@@ -1,9 +1,9 @@
 const API_BASE_URL = "https://footballclubmanagement-api-latest.onrender.com";
 const TOKEN_KEY = "dtfutbol_jwt"
 
-    function saveToken(token) {
-        localStorage.setItem(TOKEN_KEY, token);
-    }
+function saveToken(token) {
+    localStorage.setItem(TOKEN_KEY, token);
+}
 
 function getToken() {
     return localStorage.getItem(TOKEN_KEY);
@@ -12,7 +12,7 @@ function getToken() {
 function logout() {
     localStorage.removeItem(TOKEN_KEY);
     window.location.href = "index.html";
-    }
+}
 
 function protectRoute() {
     if (!getToken()) {
@@ -30,8 +30,8 @@ if (loginForm) {
         try {
             const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
                 method: "POST",
-                headers: {"Content-Type": "application/json" },
-                body: JSON.stringify({username, password }),
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({username, password}),
             });
 
             if (!response.ok) {
@@ -39,15 +39,26 @@ if (loginForm) {
             }
 
             const data = await response.json();
-            const token = data.token || data.accesToken;
+            const token = data.token || data.accessToken;
             if (!token) {
                 throw new Error("Token no encontrado en la respuesta");
             }
             saveToken(token);
             window.location.href = "dashboard.html";
-        }catch (error) {
+        } catch (error) {
             console.error(error);
-        alert("Credenciales incorrectas o error de conexión con el servidor.");
+            alert("Credenciales incorrectas o error de conexión con el servidor.");
         }
     });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    const logoutLink = document.getElementById("logout-link");
+    if (logoutLink) {
+        logoutLink.addEventListener("click", (event) => {
+            event.preventDefault();
+            logout();
+        });
+    }
+});
+
