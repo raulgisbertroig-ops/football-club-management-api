@@ -3,32 +3,36 @@ package com.systemicr2.footballclubmanagementapi.controller;
 import com.systemicr2.footballclubmanagementapi.model.Team;
 import com.systemicr2.footballclubmanagementapi.service.TeamService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/teams")
-@RequiredArgsConstructor // <--INYECCIÓN DE LOMBOK AÑADIDA
+@RequiredArgsConstructor
 public class TeamController {
 
     private final TeamService teamService;
 
     @PostMapping
     public ResponseEntity<Team> createTeam(@RequestBody Team team) {
+        log.info("Creating team with ID {}", team.getId());
         Team savedTeam = teamService.createTeam(team);
-        return new ResponseEntity<>(savedTeam, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedTeam);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Team> updateTeam(@PathVariable Long id, @RequestBody Team team) {
-        return new ResponseEntity<>(teamService.updateTeam(id, team), HttpStatus.OK);
+        log.info("Updating team with ID {}", id);
+        return ResponseEntity.ok(teamService.updateTeam(id, team));
     }
 
     @GetMapping
     public ResponseEntity<List<Team>> getAllTeams() {
-        return new ResponseEntity<>(teamService.getAllTeams(), HttpStatus.OK);
+        return ResponseEntity.ok(teamService.getAllTeams());
     }
 }

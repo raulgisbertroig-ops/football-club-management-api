@@ -2,30 +2,36 @@ package com.systemicr2.footballclubmanagementapi.controller;
 
 import com.systemicr2.footballclubmanagementapi.model.Club;
 import com.systemicr2.footballclubmanagementapi.service.ClubService;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/clubs")
+@RequiredArgsConstructor
 public class ClubController {
 
-    @Autowired
-    private ClubService clubService;
+    private final ClubService clubService;
 
     @PostMapping
-    public Club createClub(@RequestBody Club club) {
-        return clubService.createClub(club);
+    public ResponseEntity<Club> createClub(@RequestBody Club club) {
+        log.info("Creating new club: {}", club.getName());
+        Club createdClub = clubService.createClub(club);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdClub);
     }
 
     @GetMapping
-    public List<Club> getAllClubs() {
-        return clubService.getAllClubs();
+    public ResponseEntity<List<Club>> getAllClubs() {
+        return ResponseEntity.ok(clubService.getAllClubs());
     }
 
     @GetMapping("/{id}")
-    public Club getClubById(@PathVariable Long id) {
-        return clubService.getClubById(id);
+    public ResponseEntity<Club> getClubById(@PathVariable Long id) {
+        return ResponseEntity.ok(clubService.getClubById(id));
     }
 }

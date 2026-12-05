@@ -7,72 +7,65 @@ import com.systemicr2.footballclubmanagementapi.service.PlayerService;
 import com.systemicr2.footballclubmanagementapi.service.PlayerStatsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/players")
-@RequiredArgsConstructor // Lombok genera el constructor para inyectar el PlayerService
+@RequiredArgsConstructor
 public class PlayerController {
 
     private final PlayerService playerService;
     private final PlayerStatsService playerStatsService;
 
-    // CREATE PLAYER (Zero Trust Network Layer)
     @PostMapping("/team/{teamId}")
     public ResponseEntity<Player> createPlayer(
             @Valid @RequestBody Player player,
             @PathVariable Long teamId) {
 
-        // Pasamos ÚNICAMENTE el jugador y el ID del equipo. El servicio se encarga del resto.
+        log.info("Creating player '{}' for team {}", player.getName(), teamId);
         Player savedPlayer = playerService.createPlayer(player, teamId);
-
-        return new ResponseEntity<>(savedPlayer, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedPlayer);
     }
 
-    // READ (Todos)
     @GetMapping
     public ResponseEntity<List<Player>> getAllPlayers() {
-        // Asumo que ya tienes el método getAllPlayers() en tu PlayerService
-        List<Player> players = playerService.getAllPlayers();
-        return new ResponseEntity<>(players, HttpStatus.OK);
+        return ResponseEntity.ok(playerService.getAllPlayers());
     }
 
     @GetMapping("/{dni}")
-    public ResponseEntity<com.systemicr2.footballclubmanagementapi.dto.PlayerResponseDTO> getPlayer(@PathVariable String dni) {
-        com.systemicr2.footballclubmanagementapi.dto.PlayerResponseDTO dto = playerService.getPlayerDTO(dni);
-        return new ResponseEntity<>(dto, HttpStatus.OK);
+    public ResponseEntity<PlayerResponseDTO> getPlayer(@PathVariable String dni) {
+        return ResponseEntity.ok(playerService.getPlayerDTO(dni));
     }
 
     @GetMapping("/team/{teamId}")
     public ResponseEntity<List<Player>> getPlayersByTeam(@PathVariable Long teamId) {
-        return new ResponseEntity<>(playerService.getPlayersByTeam(teamId), HttpStatus.OK);
+        return ResponseEntity.ok(playerService.getPlayersByTeam(teamId));
     }
 
-    // UPDATE
     @PutMapping("/{id}")
-    public ResponseEntity<Player> updatePlayer(@PathVariable Long id, @RequestBody Player playerDetails) {
-        return new ResponseEntity<>(playerService.updatePlayer(id, playerDetails), HttpStatus.OK);
+    public ResponseEntity<Player> updatePlayer(
+            @PathVariable Long id,
+            @RequestBody Player playerDetails) {
 
+        log.info("Updating player with ID {}", id);
+        return ResponseEntity.ok(playerService.updatePlayer(id, playerDetails));
     }
 
-    // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePlayer(@PathVariable Long id) {
+        log.info("Deleting player with ID {}", id);
         playerService.deletePlayer(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT); // 204 No Content
+        return ResponseEntity.noContent().build();
     }
 
-    // ENDPOINT: Obtener las estadisticas totales de un jugador
     @GetMapping("/{playerId}/stats")
     public ResponseEntity<PlayerStatsDTO> getPlayerStats(@PathVariable Long playerId) {
-        // 1. Llamamos a tu motor recién creado
-        PlayerStatsDTO stats = playerStatsService.getPlayerStats(playerId);
-
-        // 2. Devolvemos el imnforme DTO al cliente con un 200 OK
-        return ResponseEntity.ok(stats);
+        return ResponseEntity.ok(playerStatsService.getPlayerStats(playerId));
     }
 }

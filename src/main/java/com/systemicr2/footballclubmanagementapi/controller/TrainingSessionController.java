@@ -1,69 +1,63 @@
 package com.systemicr2.footballclubmanagementapi.controller;
 
 
-import com.systemicr2.footballclubmanagementapi.service.TrainingAttendanceService;
-import com.systemicr2.footballclubmanagementapi.service.TrainingSessionService;
 import com.systemicr2.footballclubmanagementapi.dto.TrainingRequestDTO;
 import com.systemicr2.footballclubmanagementapi.dto.TrainingResponseDTO;
+import com.systemicr2.footballclubmanagementapi.service.TrainingAttendanceService;
+import com.systemicr2.footballclubmanagementapi.service.TrainingSessionService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
 
-
+@Slf4j
 @RestController
 @RequestMapping("/api/trainings")
+@RequiredArgsConstructor
 public class TrainingSessionController {
 
-    // 1. Variable final (Inmutable)
     private final TrainingSessionService trainingSessionService;
     private final TrainingAttendanceService trainingAttendanceService;
 
-    // 2. Inyector por constructor (obligatorio)
-    public TrainingSessionController(TrainingSessionService trainingSessionService,
-                                     TrainingAttendanceService trainingAttendanceService) {
-        this.trainingSessionService = trainingSessionService;
-        this.trainingAttendanceService = trainingAttendanceService;
-    }
-
-    // 3. Mapeo de Mutación (Escritura de BD con Validación)
     @PostMapping
-    public ResponseEntity<TrainingResponseDTO> createTrainingSession(@Valid @RequestBody TrainingRequestDTO requestDTO) {
+    public ResponseEntity<TrainingResponseDTO> createTrainingSession(
+            @Valid @RequestBody TrainingRequestDTO requestDTO) {
+
+        log.info("Creating Training Session for team {}", requestDTO.teamId());
         TrainingResponseDTO createdSession = trainingSessionService.createTrainingSession(requestDTO);
-        return new ResponseEntity<>(createdSession, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdSession);
     }
 
-    // 4. Mapeo de Extracción (Lectura de BD)
     @GetMapping
     public ResponseEntity<Page<TrainingResponseDTO>> getAllTrainingSessions(
             @PageableDefault Pageable pageable) {
 
-        Page<TrainingResponseDTO> sessionsPage = trainingSessionService.getAllTrainingSessions(pageable);
-        return new ResponseEntity<>(sessionsPage, HttpStatus.OK);
+        return ResponseEntity.ok(trainingSessionService.getAllTrainingSessions(pageable));
     }
 
-    // 5. Mapeo de Actualizacion (Sobrescritura en BD)
     @PutMapping("/{id}")
     public ResponseEntity<TrainingResponseDTO> updateTrainingSession(
             @PathVariable Long id,
             @Valid @RequestBody TrainingRequestDTO requestDTO) {
 
-        TrainingResponseDTO updatedSession = trainingSessionService.updateTrainingSession(id, requestDTO);
-        return new ResponseEntity<>(updatedSession, HttpStatus.OK);
+        log.info("Updating training session with ID {}", id);
+        return ResponseEntity.ok(trainingSessionService.updateTrainingSession(id, requestDTO));
     }
-    // 6. Mapeo de Sustracción (Eliminación de BD)
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteTrainingSession(@PathVariable Long id) {
+        log.info("Deleting training session with ID {}", id);
         trainingSessionService.deleteTrainingSession(id);
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        return ResponseEntity.noContent().build();
     }
-    // 7. Mapeo de Asistencia (T-59)
+
     @GetMapping("/attendance")
     public ResponseEntity<?> getTrainingAttendance() {
-        var stats = trainingAttendanceService.getAllAttendance();
-        return ResponseEntity.ok(stats);
+        return ResponseEntity.ok(trainingAttendanceService.getAllAttendance());
     }
 }

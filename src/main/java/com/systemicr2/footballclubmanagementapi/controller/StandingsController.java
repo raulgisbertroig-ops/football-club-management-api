@@ -1,7 +1,6 @@
 package com.systemicr2.footballclubmanagementapi.controller;
 
 import com.systemicr2.footballclubmanagementapi.dto.LeagueStandingDTO;
-import com.systemicr2.footballclubmanagementapi.dto.TeamStandingDto;
 import com.systemicr2.footballclubmanagementapi.service.StandingsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -18,12 +17,8 @@ public class StandingsController {
 
     private final StandingsService standingsService;
 
-    // T-59: Endpoint GET para consultar la clasificación
     @GetMapping
     public ResponseEntity<List<LeagueStandingDTO>> getLeagueStandings() {
-        List<LeagueStandingDTO> standings = standingsService.calculateLeagueStandings();
-
-        // Retornamos un estado 200 OK con la lista de clasificación en el cuerpo
-        return ResponseEntity.ok(standings);
+        return ResponseEntity.ok(standingsService.calculateLeagueStandings());
     }
 }
