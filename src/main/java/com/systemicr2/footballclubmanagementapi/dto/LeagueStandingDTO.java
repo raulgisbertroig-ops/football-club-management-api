@@ -10,15 +10,15 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class LeagueStandingDTO {
+
     private Long teamId;
     private String teamName;
     private int goalDifference;
-    private int matchesPlayed; // Partidos jugados (PJ)
-    private int won; // Victorias (PG)
-    private int drawn; // Empates (PE)
-    private int lost; // Derrotas (PP)
-    private int goalsFor; // Goles a Favor (GF)
-    private int goalsAgainst; // Goles en COntra (GC)
-    private int goalsDifference; // Diferencia de Goles
-    private int points; // Puntos totales (PTS)
+    private int matchesPlayed;
+    private int won;
+    private int drawn;
+    private int lost;
+    private int goalsFor;
+    private int goalsAgainst;
+    private int points;
 }

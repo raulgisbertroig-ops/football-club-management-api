@@ -2,11 +2,13 @@ package com.systemicr2.footballclubmanagementapi.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
-@Data // Recordatorio: Esto genera automaticamente los Getters y Setters
+@Data
 @AllArgsConstructor
+@NoArgsConstructor
 public class AuthRequestDTO {
+
     private String username;
     private String password;
-    private String token;
 }

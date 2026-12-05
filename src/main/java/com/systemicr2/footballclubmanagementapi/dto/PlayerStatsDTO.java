@@ -10,9 +10,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PlayerStatsDTO {
+
     private Long playerId;
     private String playerName;
-    private int totalMatchesCalledUp; // Partidos convocado
-    private int totalMatchesStarted; // Partidos como titular
-    private int totalMinutesPlayed; // Minutos totales jugados
+    private int totalMatchesCalledUp;
+    private int totalMatchesStarted;
+    private int totalMinutesPlayed;
 }
