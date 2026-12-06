@@ -21,6 +21,11 @@
         <h2>Nueva sesión</h2>
         <form id="trainings-form">
             <div class="field">
+                <label for="ai-focus">Enfoque táctico (opcional para IA)</label>
+                <input id="ai-focus" name="ai-focus" type="text" placeholder="Ej: presión alta, salida de balón..."/>
+                <button type="button" id="ai-suggest-btn">✨ Sugerir objetivo con IA</button>
+            </div>
+            <div class="field">
                 <label for="objective">Objetivo</label>
                 <input id="objective" name="objective" type="text" required/>
             </div>
@@ -34,7 +39,7 @@
             </div>
             <div class="field">
                 <label for="teamId">ID del Equipo</label>
-                <input id="teamId" name="teamId" type="number" min="1" value="1" required />
+                <input id="teamId" name="teamId" type="number" min="1" value="1" required/>
             </div>
             <button type="submit" id="submit-btn">Guardar</button>
             <p id="form-feedback"></p>

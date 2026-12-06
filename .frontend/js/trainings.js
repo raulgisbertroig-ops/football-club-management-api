@@ -1,4 +1,5 @@
 const TRAININGS_ENDPOINT = `${API_BASE_URL}/api/trainings`;
+const AI_ENDPOINT = `${API_BASE_URL}/api/ai/suggest-objective`;
 
 async function loadTrainings() {
     // 1. Si no hay JWT en localStorage, expulsa al usuario a index.html
@@ -15,6 +16,7 @@ async function loadTrainings() {
 
     try {
         const response = await fetch(TRAININGS_ENDPOINT, {
+
             method: "GET",
             headers: {
                 "Authorization": `Bearer ${token}`,
@@ -48,7 +50,7 @@ function renderTrainings(container, trainings) {
 
     if (trainings.length === 0) {
         const emptyMessage = document.createElement("p");
-        emptyMessage.textContent = "Todavía no hay sessiones de entrenamiento registradas.";
+        emptyMessage.textContent = "Todavía no hay sesiones de entrenamiento registradas.";
         container.appendChild(emptyMessage);
         return;
     }
@@ -154,12 +156,69 @@ async function deleteTraining(id) {
     }
 }
 
+async function suggestObjectiveWithAI() {
+    const token = getToken();
+    const aiBtn = document.getElementById("ai-suggest-btn");
+    const objectiveInput = document.getElementById("objective");
+    const focusInput = document.getElementById("ai-focus");
+    const durationInput = document.getElementById("durationMinutes");
+    const feedback = document.getElementById("form-feedback");
+
+    const payload = {
+        durationMinutes: Number(durationInput.value) || 90,
+        focus: focusInput.value.trim(),
+    };
+
+    aiBtn.disabled = true;
+    aiBtn.textContent = "Generado con IA...";
+    feedback.textContent = "Consultando a Google Gemini...";
+
+    try {
+        const response = await fetch(AI_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            logout();
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(`Error HTTP: ${response.status}`);
+        }
+
+        const data = await response.json();
+        objectiveInput.value = data.objective;
+        feedback.textContent = "Objetivo generado por IA. Puedes editarlo o pulsar Guardar. ";
+    } catch (error) {
+        console.error("Error generado objetivo con IA:", error);
+        feedback.textContent = "No se pudo generar el objetivo con IA. Revisa la consola o Render.";
+    } finally {
+        aiBtn.disabled = false;
+        aiBtn.textContent = "✨ Sugerir objetivo con IA";
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     loadTrainings();
+
     const form = document.getElementById("trainings-form");
     if (form) {
         form.addEventListener("submit", createTraining);
     }
+
+    const aiBtn = document.getElementById("ai-suggest-btn");
+    if (aiBtn) {
+        aiBtn.addEventListener("click", suggestObjectiveWithAI);
+    }
 });
+
+
+
 
 
