@@ -31,9 +31,10 @@ public class GeminiService {
         String tacticalFocus = (focus != null && !focus.isBlank()) ? focus : "táctica general y posesión";
 
         String prompt = String.format(
-                "Eres un entrenador de fútbol profesional UEFA Pro. Redacta UN único objetivo táctico de entrenamiento " +
-                        "en español, concreto y profesional, para una sesión de %d minutos enfocada en: %s. " +
-                        "Máximo 180 caracteres. Responde únicamente con el texto del objetivo, sin comillas ni listas.",
+                "Eres un entrenador con licencia UEFA Pro especializado en fútbol base y fútbol amateur. " +
+                        "Redacta UN único objetivo táctico de entrenamiento en español, claro, práctico y adaptado a esa realidad, " +
+                        "para una sesión de %d minutos enfocada en: %s. " +
+                        "Máximo 200 caracteres. Responde únicamente con el texto del objetivo, sin comillas ni listas.",
                 duration, tacticalFocus
         );
 
