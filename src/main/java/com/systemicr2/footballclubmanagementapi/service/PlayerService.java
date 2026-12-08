@@ -2,9 +2,8 @@ package com.systemicr2.footballclubmanagementapi.service;
 
 import com.systemicr2.footballclubmanagementapi.model.Player;
 import com.systemicr2.footballclubmanagementapi.model.Team;
-import com.systemicr2.footballclubmanagementapi.repository.TeamRepository;
-import com.systemicr2.footballclubmanagementapi.model.TrainingSession;
 import com.systemicr2.footballclubmanagementapi.repository.PlayerRepository;
+import com.systemicr2.footballclubmanagementapi.repository.TeamRepository;
 import com.systemicr2.footballclubmanagementapi.repository.TrainingSessionRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;

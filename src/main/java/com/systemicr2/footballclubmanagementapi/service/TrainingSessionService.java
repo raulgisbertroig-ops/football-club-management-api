@@ -6,10 +6,10 @@ import com.systemicr2.footballclubmanagementapi.model.Team;
 import com.systemicr2.footballclubmanagementapi.model.TrainingSession;
 import com.systemicr2.footballclubmanagementapi.repository.TeamRepository;
 import com.systemicr2.footballclubmanagementapi.repository.TrainingSessionRepository;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 
 @Service
@@ -107,6 +107,6 @@ public class TrainingSessionService {
         // 2. Ejecución de purga física
         trainingSessionRepository.deleteById(id);
 
-        }
     }
+}
 

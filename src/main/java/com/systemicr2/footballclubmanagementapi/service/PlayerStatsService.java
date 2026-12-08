@@ -4,8 +4,8 @@ import com.systemicr2.footballclubmanagementapi.dto.PlayerStatsDTO;
 import com.systemicr2.footballclubmanagementapi.model.Callup;
 import com.systemicr2.footballclubmanagementapi.model.Player;
 import com.systemicr2.footballclubmanagementapi.model.enums.EventType;
-import com.systemicr2.footballclubmanagementapi.repository.MatchEventRepository;
 import com.systemicr2.footballclubmanagementapi.repository.CallupRepository;
+import com.systemicr2.footballclubmanagementapi.repository.MatchEventRepository;
 import com.systemicr2.footballclubmanagementapi.repository.PlayerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -22,7 +22,7 @@ public class PlayerStatsService {
     private final MatchEventRepository matchEventRepository;
     private final PlayerRepository playerRepository;
     private final CallupRepository callupRepository;
-    
+
     public long getPlayerTotalGoals(Long playerId) {
         return matchEventRepository.countByPlayerIdAndEventType(playerId, EventType.GOAL);
     }

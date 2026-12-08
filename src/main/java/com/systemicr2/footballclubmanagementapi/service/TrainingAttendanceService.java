@@ -26,6 +26,7 @@ public class TrainingAttendanceService {
 
         return attendanceRepository.save(record);
     }
+
     public List<TrainingAttendance> getAllAttendance() {
         return attendanceRepository.findAll();
     }

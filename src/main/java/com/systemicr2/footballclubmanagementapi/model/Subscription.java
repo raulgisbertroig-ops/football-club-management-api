@@ -1,6 +1,7 @@
 package com.systemicr2.footballclubmanagementapi.model;
 
 import jakarta.persistence.*;
+
 import java.time.Instant;
 
 // @Entity: Directiva para mapear esta estructura de la RAM al clúster físico de MySQL.
@@ -38,15 +39,35 @@ public class Subscription {
     private Instant expiresAt;
 
     // Getters / Setters: Canales de redirección para leer/escribir las variables encapsuladas.
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getCustomerId() { return customerId; }
-    public void setCustomerId(String customerId) { this.customerId = customerId; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public SubscriptionStatus getStatus() { return status; }
-    public void setStatus(SubscriptionStatus status) { this.status = status; }
+    public String getCustomerId() {
+        return customerId;
+    }
 
-    public Instant getExpiresAt() { return expiresAt; }
-    public void setExpiresAt(Instant expiresAt) { this.expiresAt = expiresAt; }
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public SubscriptionStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(SubscriptionStatus status) {
+        this.status = status;
+    }
+
+    public Instant getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(Instant expiresAt) {
+        this.expiresAt = expiresAt;
+    }
 }

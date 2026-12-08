@@ -1,9 +1,9 @@
 package com.systemicr2.footballclubmanagementapi.util;
 
-import org.springframework.stereotype.Component;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Date;
@@ -42,6 +42,7 @@ public class JwtUtil {
                 .getBody()
                 .getSubject(); // Recupera el "username· que guardamos en el Payload
     }
+
     // 6. Lector de caducidad: Extrae la fecha de expiración de la pulsera VIP
     public Date extractExpiration(String token) {
         return Jwts.parserBuilder()

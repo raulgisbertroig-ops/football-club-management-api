@@ -7,7 +7,6 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 @Entity // Le dice a Spring Data JPA: "Esta clase es una tabla en la base de datos MySQL"
 @Data   // Le dice a Lombok: "Genera todos los getters, setters y constructores automáticamente por detrás"
@@ -58,5 +57,5 @@ public class Player {
     private Integer goalsScored = 0;
     private Integer assists = 0;
 }
-    // ... getters y setters actualizados
+// ... getters y setters actualizados
 

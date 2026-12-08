@@ -4,6 +4,7 @@ import com.systemicr2.footballclubmanagementapi.model.Club;
 import com.systemicr2.footballclubmanagementapi.repository.ClubRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 
 @Service
