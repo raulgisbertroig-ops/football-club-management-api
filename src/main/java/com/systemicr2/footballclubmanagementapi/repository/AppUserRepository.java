@@ -9,8 +9,6 @@ import java.util.Optional;
 @Repository
 public interface AppUserRepository extends JpaRepository<AppUser, Long> {
 
-    // Metodo personalizado fundamental para Spring Security.
-    // Usamos Optional porque puede que el usuario que intente entrar no exista.
     Optional<AppUser> findByUsername(String username);
 
 }

@@ -7,6 +7,4 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TrainingAttendanceRepository extends JpaRepository<TrainingAttendance, Long> {
 
-    // We will leave this empty for now. We can add custom JPQL queries later if needed!
-
 }

@@ -7,6 +7,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TeamRepository extends JpaRepository<Team, Long> {
 
-    // Spring Boot leerá este nombre y creará un "SELECT count(*) WHERE name = ?"
     boolean existsByName(String name);
 }

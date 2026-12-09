@@ -9,11 +9,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface TrainingSessionRepository extends JpaRepository<TrainingSession, Long> {
-    // El Scope queda vacío. Spring inyecta la implementación en tiempo de ejecución (Proxy).
 
-    // Extrae sus sesiones y sus equipos asociados en una única consulta SQL optimizada.
     @Query(value = "SELECT t FROM TrainingSession t JOIN FETCH t.team",
-            countQuery = "SELECT COUNT (t) FROM TrainingSession t")
+            countQuery = "SELECT COUNT(t) FROM TrainingSession t")
     Page<TrainingSession> findAllWithTeams(Pageable pageable);
 
 }
