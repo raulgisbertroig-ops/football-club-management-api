@@ -5,9 +5,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Slf4j
 @Service
@@ -21,7 +23,6 @@ public class GeminiService {
 
     private final RestClient restClient = RestClient.create();
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     public String suggestTrainingObjective(Integer durationMinutes, String focus) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("GEMINI_API_KEY is not configured in the server environment.");
@@ -29,44 +30,65 @@ public class GeminiService {
 
         int duration = (durationMinutes != null && durationMinutes > 0) ? durationMinutes : 90;
         String tacticalFocus = (focus != null && !focus.isBlank()) ? focus : "táctica general y posesión";
+        Map<String, Object> requestBody = buildRequestBody(duration, tacticalFocus);
 
-        String prompt = String.format(
-                "Eres un entrenador con licencia UEFA Pro especializado en fútbol base y fútbol amateur. " +
-                        "Redacta UN único objetivo táctico de entrenamiento en español, claro, práctico y adaptado a esa realidad, " +
-                        "para una sesión de %d minutos enfocada en: %s. " +
-                        "Máximo 200 caracteres. Responde únicamente con el texto del objetivo, sin comillas ni listas.",
-                duration, tacticalFocus
-        );
+        log.info("Requesting tactical training objective from Gemini API (duration={}m, focus='{}')", duration, tacticalFocus);
 
-        Map<String, Object> requestBody = Map.of(
+        try {
+            GeminiResponse response = restClient.post()
+                    .uri(GEMINI_URL)
+                    .header("x-goog-api-key", apiKey)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(requestBody)
+                    .retrieve()
+                    .body(GeminiResponse.class);
+
+            return extractText(response);
+        } catch (RestClientException ex) {
+            log.error("HTTP error calling Gemini API", ex);
+            throw new RuntimeException("Error de comunicación con el servicio de IA.");
+        }
+    }
+
+    private Map<String, Object> buildRequestBody(int duration, String tacticalFocus) {
+        String prompt = """
+                Eres un entrenador con licencia UEFA Pro especializado en fútbol base y fútbol amateur. \
+                Redacta UN único objetivo táctico de entrenamiento en español, claro, práctico y adaptado a esa realidad, \
+                para una sesión de %d minutos enfocada en: %s. \
+                Máximo 200 caracteres. Responde únicamente con el texto del objetivo, sin comillas ni listas.\
+                """.formatted(duration, tacticalFocus);
+
+        return Map.of(
                 "contents", List.of(
                         Map.of("parts", List.of(Map.of("text", prompt)))
                 )
         );
+    }
 
-        log.info("Requesting tactical training objective from Gemini API (duration={}m, focus='{}')", duration, tacticalFocus);
+    private String extractText(GeminiResponse response) {
+        return Optional.ofNullable(response)
+                .map(GeminiResponse::candidates)
+                .filter(candidates -> !candidates.isEmpty())
+                .map(List::getFirst)
+                .map(Candidate::content)
+                .map(Content::parts)
+                .filter(parts -> !parts.isEmpty())
+                .map(List::getFirst)
+                .map(Part::text)
+                .map(String::trim)
+                .filter(text -> !text.isBlank())
+                .orElseThrow(() -> new RuntimeException("Respuesta vacía o no válida de la IA."));
+    }
 
-        Map<String, Object> response = restClient.post()
-                .uri(GEMINI_URL)
-                .header("x-goog-api-key", apiKey)
-                .contentType(MediaType.APPLICATION_JSON)
-                .body(requestBody)
-                .retrieve()
-                .body(Map.class);
+    private record GeminiResponse(List<Candidate> candidates) {
+    }
 
-        try {
-            if (response == null) {
-                throw new RuntimeException("Respuesta vacía de la IA.");
-            }
-            List candidates = (List) response.get("candidates");
-            Map firstCandidate = (Map) candidates.getFirst();
-            Map content = (Map) firstCandidate.get("content");
-            List parts = (List) content.get("parts");
-            Map firstPart = (Map) parts.getFirst();
-            return firstPart.get("text").toString().trim();
-        } catch (Exception e) {
-            log.error("Failed to parse Gemini API response", e);
-            throw new RuntimeException("No se pudo interpretar la respuesta de la IA.");
-        }
+    private record Candidate(Content content) {
+    }
+
+    private record Content(List<Part> parts) {
+    }
+
+    private record Part(String text) {
     }
 }

@@ -2,15 +2,15 @@ package com.systemicr2.footballclubmanagementapi.service;
 
 import com.systemicr2.footballclubmanagementapi.model.Club;
 import com.systemicr2.footballclubmanagementapi.repository.ClubRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ClubService {
 
-    @Autowired
     private ClubRepository clubRepository;
 
     public Club createClub(Club club) {
