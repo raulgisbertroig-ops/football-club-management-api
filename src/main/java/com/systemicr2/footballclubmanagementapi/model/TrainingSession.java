@@ -1,8 +1,16 @@
 package com.systemicr2.footballclubmanagementapi.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
@@ -11,7 +19,7 @@ import java.time.LocalDate;
 @Table(name = "training_sessions")
 @Getter
 @Setter
-
+@NoArgsConstructor
 public class TrainingSession {
 
     @Id
@@ -19,20 +27,11 @@ public class TrainingSession {
     private Long id;
 
     private String objective;
-
-    // Obligamos al motor relacional a trataar esto como un objeto temporal real
     private LocalDate date;
-
     private int durationMinutes;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "team_id", nullable = false)
     @JsonIgnore
     private Team team;
-
-    // Spring Boot necesita un constructor vacío por defecto para instanciar la clase en memoria.
-    public TrainingSession() {
-
-    }
-
 }

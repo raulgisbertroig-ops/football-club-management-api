@@ -2,14 +2,23 @@ package com.systemicr2.footballclubmanagementapi.model;
 
 import com.systemicr2.footballclubmanagementapi.model.enums.CategoryLevel;
 import com.systemicr2.footballclubmanagementapi.model.enums.Modality;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
 @Table(name = "category_rules")
 @Getter
 @Setter
+@NoArgsConstructor
 public class CategoryRule {
 
     @Id
@@ -17,18 +26,18 @@ public class CategoryRule {
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String name; // Ej: "Benjamin B", "Juvenil Preferente"
+    private String name;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private Modality modality; //F7, F8, F11, FUTSAL
+    private Modality modality;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private CategoryLevel level; // youth, amateur, professional
+    private CategoryLevel level;
 
-    //Propiedades dinámicas del motor de reglas
+
     private int numberOfPeriods;
-    private int periodDurationMinutes; // Duración de la parte (ej: 20 min Benjamines, 45 min F11)
-    private boolean flyingSubstitutions; // Cambios volantes permitidos (típico en fútbol base/fútbol sala)
+    private int periodDurationMinutes;
+    private boolean flyingSubstitutions;
 }

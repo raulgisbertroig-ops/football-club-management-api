@@ -1,25 +1,39 @@
 package com.systemicr2.footballclubmanagementapi.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Data;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 
-@Entity // Le dice a Spring Data JPA: "Esta clase es una tabla en la base de datos MySQL"
-@Data   // Le dice a Lombok: "Genera todos los getters, setters y constructores automáticamente por detrás"
-@Table(name = "players") // Forzamos a que la tabla en MySQL se llame en plural
+@Entity
+@Table(name = "players")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Player {
 
-    @Id // Marca este campo como la Primary Key de la tabla (Complejidad O(1) en búsquedas directas)
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id; // Nueva Clave Subrogada
+    private Long id;
 
     @NotBlank(message = "El DNI es obligatorio")
     @Column(nullable = false, unique = true)
-    private String dni; // Sigue siendo único, pero ya no es el ID
+    private String dni;
 
     @Column(name = "salary", precision = 10, scale = 2)
     private BigDecimal monthlySalary;
@@ -33,8 +47,6 @@ public class Player {
     @Min(value = 1, message = "Camiseta > 0")
     private Integer shirtNumber;
 
-    // ... tus otros campos (id, name, position, etc)
-
     private Double marketValue;
 
     @Column(name = "status", nullable = false)
@@ -43,19 +55,15 @@ public class Player {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "team_id")
     @JsonIgnore
-
     private Team team;
 
-    // Historial de convocatorias del jugador
     @JsonIgnore
     @OneToMany(mappedBy = "player", cascade = CascadeType.ALL, orphanRemoval = true)
     private java.util.List<Callup> callups;
 
 
-    // --- ESTADISTICAS (MVP) ---
-    private Integer matchesPlayed = 0; // Valor por defeccto 0 al crear el jugador
+    private Integer matchesPlayed = 0;
     private Integer goalsScored = 0;
     private Integer assists = 0;
 }
-// ... getters y setters actualizados
 

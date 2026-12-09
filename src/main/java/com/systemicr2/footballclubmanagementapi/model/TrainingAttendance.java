@@ -1,13 +1,24 @@
 package com.systemicr2.footballclubmanagementapi.model;
 
 import com.systemicr2.footballclubmanagementapi.model.enums.AttendanceStatus;
-import jakarta.persistence.*;
-import lombok.Data;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "training_attendance")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class TrainingAttendance {
 
@@ -15,21 +26,17 @@ public class TrainingAttendance {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // WHICH training session?
     @ManyToOne
     @JoinColumn(name = "training_session_id", nullable = false)
     private TrainingSession trainingSession;
 
-    // WHICH player?
     @ManyToOne
     @JoinColumn(name = "player_id", nullable = false)
     private Player player;
 
-    // DID THEY ATTEND? (PRESENT, ABSENT, EXCUSED, INJURED)
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private AttendanceStatus status;
 
-    // WHY (Free text for excused like "School exam" or "health")
     private String notes;
 }
