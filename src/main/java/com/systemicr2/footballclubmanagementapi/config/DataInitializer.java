@@ -1,9 +1,19 @@
 package com.systemicr2.footballclubmanagementapi.config;
 
-import com.systemicr2.footballclubmanagementapi.model.*;
+import com.systemicr2.footballclubmanagementapi.model.AppUser;
+import com.systemicr2.footballclubmanagementapi.model.CategoryRule;
+import com.systemicr2.footballclubmanagementapi.model.Match;
+import com.systemicr2.footballclubmanagementapi.model.Player;
+import com.systemicr2.footballclubmanagementapi.model.Team;
+import com.systemicr2.footballclubmanagementapi.model.TrainingSession;
 import com.systemicr2.footballclubmanagementapi.model.enums.CategoryLevel;
 import com.systemicr2.footballclubmanagementapi.model.enums.Modality;
-import com.systemicr2.footballclubmanagementapi.repository.*;
+import com.systemicr2.footballclubmanagementapi.repository.AppUserRepository;
+import com.systemicr2.footballclubmanagementapi.repository.CategoryRuleRepository;
+import com.systemicr2.footballclubmanagementapi.repository.MatchRepository;
+import com.systemicr2.footballclubmanagementapi.repository.PlayerRepository;
+import com.systemicr2.footballclubmanagementapi.repository.TeamRepository;
+import com.systemicr2.footballclubmanagementapi.repository.TrainingSessionRepository;
 import com.systemicr2.footballclubmanagementapi.service.TrainingAttendanceService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

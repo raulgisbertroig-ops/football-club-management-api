@@ -10,7 +10,5 @@ class FootballManagementApplicationTests {
 
     @Test
     void contextLoads() {
-        // Este método vacío comprueba que Spring Boot puede arrancar correctamente
     }
-
 }

@@ -1,14 +1,14 @@
 services:
-# CONTENEDOR 1: La Base de Datos MySQL
   db:
     image: mysql:8.0
     container_name: footballclubmanagementapi-mysql
     ports:
-      - "3307:3306" # Lo exponemos en el 3307 para que no choque con la MySQL de Windows
+      - "3307:3306"
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: footballclubmanagement_core
-    # 1. Añadimos un chequeo de salud para saber cuando MySQL responde
+    volumenes:
+      - mysql_data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
       interval: 5s
@@ -17,21 +17,19 @@ services:
     networks:
       - footballclubmanagement-network
 
-  # CONTENEDOR 2: Mi API REST
   api:
-    image: footballclubmanagement-api:latest #Uso la imagen que acabas de crear
+    image: footballclubmanagement-api:latest
     container_name: footballclubmanagement-api
     ports:
-      - "8080:8080" # Expone el puerto web
+      - "8080:8080"
     depends_on:
-      db: # Obliga a que la API espera a que MySQL arranque primero
+      db:
         condition: service_healthy
     environment:
-      # Sobrescribimos el application.properties inyectando variables de entorno
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/footballclubmanagement_core?allowPublicKeyRetrieval=true&useSSL=false
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root
-      JWT_SECRET: ${JWT_SECRET} # Inyectando desde un archivo .env externo
+      JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRATION_MS: 86400000
     networks:
       - footballclubmanagement-network

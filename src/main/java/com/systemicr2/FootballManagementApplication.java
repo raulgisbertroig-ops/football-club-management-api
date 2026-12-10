@@ -15,7 +15,7 @@ public class FootballManagementApplication {
     public static void main(String[] args) {
         SpringApplication.run(FootballManagementApplication.class, args);
 
-        log.info("¡Footballclubmanagement API ha arrancado correctamente! Fase 7 en marcha.");
+        log.info("¡Footballclubmanagement API ha arrancado correctamente!");
     }
 
 }

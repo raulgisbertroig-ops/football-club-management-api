@@ -17,24 +17,26 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class CallupServiceTest {
 
     @Mock
-    private CallupRepository callupRepository; // Sustituye Object por tu CallupRepository real
+    private CallupRepository callupRepository;
+
     @Mock
     private MatchRepository matchRepository;
+
     @Mock
     private PlayerRepository playerRepository;
 
     @InjectMocks
-    private CallupService callupService; // El servicio real donde se inyectan los mocks
+    private CallupService callupService;
 
     @Test
     void shouldThrowExceptionWhenTeamExceedsStartersLimit() {
-        // 1. ARRANGE
         Long matchId = 1L;
         Long playerId = 2L;
 
@@ -53,17 +55,14 @@ class CallupServiceTest {
         when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
         when(callupRepository.countByMatchIdAndIsStarter(matchId, true)).thenReturn(7);
 
-        // 2. ACT & ASSERT (Verificamos que lanza la excepción esperada)
-        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
-            callupService.addPlayerToMatch(matchId, playerId, true, 90);
-        });
+        RuntimeException exception = assertThrows(RuntimeException.class,
+                () -> callupService.addPlayerToMatch(matchId, playerId, true, 90));
 
         assertTrue(exception.getMessage().contains("No se pueden exceder los 7 titulares"));
     }
 
     @Test
     void shouldAddPlayerToMatchSuccessfullyWhenUnderStartersLimit() {
-        // 1. ARRANGE
         Long matchId = 1L;
         Long playerId = 2L;
 
@@ -80,15 +79,10 @@ class CallupServiceTest {
 
         when(matchRepository.findById(matchId)).thenReturn(Optional.of(match));
         when(playerRepository.findById(playerId)).thenReturn(Optional.of(player));
-        // Simulamos que hay 5 titulares (dentro del límite de 7)
         when(callupRepository.countByMatchIdAndIsStarter(matchId, true)).thenReturn(5);
 
-        // 2. ACT (Verificamos que NO lanza excepciones)
-        assertDoesNotThrow(() -> {
-            callupService.addPlayerToMatch(matchId, playerId, true, 90);
-        });
+        assertDoesNotThrow(() -> callupService.addPlayerToMatch(matchId, playerId, true, 90));
 
-        // 3. ASSERT (Verificamos que se guardó en la base de datos simulada)
         verify(callupRepository, times(1)).save(any(Callup.class));
     }
 }
