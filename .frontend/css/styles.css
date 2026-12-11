@@ -1,12 +1,47 @@
+/* =========================================================
+   DTFutbol — Estética Galería Minimalista 3D & Glassmorphism
+   Paleta: Crema, Verde Menta Pálido, Rosa Cuarzo y Lavanda
+   ========================================================= */
+
 :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --text: #f8fafc;
-    --muted: #cbd5e1;
-    --accent: #22c55e;
-    --accent-hover: #16a34a;
-    --on-accent: #052e16;
-    --border: #475569;
+    /* Paleta pastel principal */
+    --cream-bg: #fbf8f3;
+    --cream-deep: #f2ece2;
+    --mint-pale: #cdece0;
+    --mint-accent: #7fd4b3;
+    --mint-accent-hover: #67c4a0;
+    --quartz-pink: #f4d6dc;
+    --quartz-strong: #d98c9a;
+    --lavender-light: #e3dbf7;
+    --lavender-accent: #c3b3ee;
+
+    /* Superficies (vidrio esmerilado y cerámica mate) */
+    --glass-surface: rgba(255, 253, 250, 0.72);
+    --glass-elevated: rgba(255, 255, 255, 0.84);
+    --ceramic-input: rgba(251, 248, 243, 0.9);
+    --border-glass: rgba(255, 255, 255, 0.85);
+    --border-soft: rgba(118, 108, 130, 0.14);
+
+    /* Tipografía de alto contraste sobre fondo claro */
+    --text-primary: #22262e;
+    --text-secondary: #5d6370;
+    --text-muted: #8a909e;
+    --on-mint: #0f3829;
+    --on-ai: #2b1f4c;
+    --danger-text: #9a3448;
+
+    /* Iluminación difusa de estudio (sombras largas y suaves) */
+    --shadow-studio:
+            0 24px 48px -14px rgba(82, 72, 98, 0.1),
+            0 8px 20px -6px rgba(82, 72, 98, 0.06);
+    --shadow-hover:
+            0 30px 56px -14px rgba(82, 72, 98, 0.14),
+            0 12px 24px -8px rgba(82, 72, 98, 0.08);
+    --shadow-mint: 0 12px 26px -8px rgba(103, 196, 160, 0.48);
+    --shadow-ai: 0 12px 26px -8px rgba(176, 152, 228, 0.48);
+
+    /* Curva de fluidez */
+    --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -15,67 +50,404 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding: 1rem;
+    position: relative;
+    min-height: 100vh;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 24px 18px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+
+    /* Iluminación difusa de estudio en degradados pastel */
+    background-color: var(--cream-bg);
+    background-image:
+            linear-gradient(160deg, rgba(251, 248, 243, 0.78), rgba(227, 219, 247, 0.65)),
+            url("../img/hero-football.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* Arcos arquitectónicos surrealistas en el fondo (CSS puro) */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 999px;
+}
+
+body::before {
+    width: 540px;
+    height: 540px;
+    top: -190px;
+    left: -130px;
+    border: 26px solid rgba(205, 236, 224, 0.55);
+    box-shadow: inset 0 10px 28px rgba(255, 255, 255, 0.75);
+    filter: blur(0.5px);
+}
+
+body::after {
+    width: 620px;
+    height: 620px;
+    bottom: -240px;
+    right: -160px;
+    border: 28px solid rgba(227, 219, 247, 0.52);
+    box-shadow: 0 24px 60px rgba(244, 214, 220, 0.35);
 }
 
 .container {
-    max-width: 1000px;
+    max-width: 980px;
     margin: 0 auto;
+    animation: fadeSlideUp 0.55s var(--ease-fluid) both;
 }
 
-.card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.25rem;
-}
-
-h1 {
-    font-size: clamp(1.35rem, 5vw, 2rem);
-    overflow-wrap: anywhere;
-    margin-bottom: 1rem;
-
-.field {
+/* =========================================================
+   Navegación superior (vidrio esmerilado)
+   ========================================================= */
+.nav,
+.navbar {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
+    gap: 14px;
+    background: var(--glass-surface);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 16px 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-studio);
 }
 
-    label {
-        color: var(--muted);
-        font-size: 0.95rem;
-    }
+.nav strong,
+.navbar strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+header a,
+nav a,
+.nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background-color 0.25s var(--ease-fluid), color 0.25s var(--ease-fluid), transform 0.2s var(--ease-fluid);
+}
+
+header a:hover,
+nav a:hover,
+.nav-links a:hover {
+    color: var(--on-mint);
+    background-color: rgba(205, 236, 224, 0.65);
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   Tipografía de galería contemporánea
+   ========================================================= */
+h1 {
+    font-size: clamp(1.55rem, 4.2vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* =========================================================
+   Tarjetas (Vidrio esmerilado + Cerámica mate)
+   ========================================================= */
+.card {
+    background: var(--glass-surface);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    border: 1px solid var(--border-glass);
+    border-radius: 26px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-studio);
+    transition: transform 0.35s var(--ease-fluid), box-shadow 0.35s var(--ease-fluid), background-color 0.3s ease;
+}
+
+.card:hover {
+    background: var(--glass-elevated);
+    box-shadow: var(--shadow-hover);
+}
+
+/* =========================================================
+   Estilo opcional para integrar tu imagen 3D de cabecera
+   (Úsalo si añades un <div class="hero-gallery"> o <img>)
+   ========================================================= */
+.hero-gallery {
+    position: relative;
+    width: 100%;
+    min-height: 200px;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-glass);
+    box-shadow: var(--shadow-studio);
+    background: linear-gradient(135deg, var(--mint-pale), var(--cream-bg), var(--quartz-pink), var(--lavender-light));
+}
+
+.hero-gallery img {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.95) contrast(1.02);
+    transition: transform 0.7s var(--ease-fluid);
+}
+
+.hero-gallery:hover img {
+    transform: scale(1.03);
+}
+
+/* Velo sutil de vidrio sobre la imagen para que el texto encima sea legible */
+.hero-gallery::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            to top,
+            rgba(251, 248, 243, 0.82) 0%,
+            rgba(251, 248, 243, 0.15) 55%,
+            transparent 100%
+    );
+    pointer-events: none;
+}
+
+/* =========================================================
+   Formularios e inputs cerámicos
+   ========================================================= */
+.field,
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+label {
+    color: var(--text-secondary);
+    font-size: 0.87rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
 
 input {
     width: 100%;
-    padding: 0.6rem 0.75rem;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
+    height: 50px;
+    padding: 0 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border-soft);
+    background-color: var(--ceramic-input);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    box-shadow: inset 0 2px 4px rgba(82, 72, 98, 0.04);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: var(--mint-accent-hover);
+    box-shadow: 0 0 0 4px rgba(127, 212, 179, 0.28);
+}
+
+/* =========================================================
+   Botones (CTA principal, Botón IA y Botón Eliminar)
+   ========================================================= */
 button,
-    .btn {
-    background-color: var(--accent);
-    color: var(--on-accent);
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--mint-pale) 0%, var(--mint-accent) 100%);
+    color: var(--on-mint);
+    font-size: 0.97rem;
     font-weight: 700;
-    padding: 0.6rem 1.1rem;
-    border: none;
-    border-radius: 6px;
+    letter-spacing: 0.01em;
     cursor: pointer;
+    box-shadow: var(--shadow-mint);
+    transition:
+            transform 0.22s var(--ease-fluid),
+            box-shadow 0.25s var(--ease-fluid),
+            filter 0.2s ease,
+            opacity 0.2s ease;
 }
 
-    button:hover,
-    .btn:hover {
-        background-color: var(--accent-hover);
+button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.02);
+    box-shadow: 0 16px 32px -8px rgba(103, 196, 160, 0.58);
+}
+
+button:active,
+.btn:active {
+    transform: translateY(0) scale(0.99);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Botón específico de IA (Gemini) — Lavanda claro + Rosa cuarzo */
+#ai-suggest-btn {
+    margin-top: 6px;
+    background: linear-gradient(135deg, var(--lavender-accent) 0%, var(--quartz-pink) 100%);
+    color: var(--on-ai);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: var(--shadow-ai);
+}
+
+#ai-suggest-btn:hover {
+    box-shadow: 0 16px 34px -8px rgba(176, 152, 228, 0.62);
+}
+
+/* Tarjetas del listado de entrenamientos */
+#trainings-list .card {
+    background: rgba(255, 255, 255, 0.78);
+    padding: 20px;
+    margin-bottom: 0;
+    border-radius: 22px;
+    box-shadow: 0 12px 28px -12px rgba(82, 72, 98, 0.09);
+}
+
+#trainings-list .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Botón Eliminar — Cerámica rosa cuarzo suave */
+#trainings-list .card button {
+    width: auto;
+    min-height: 38px;
+    margin-top: 14px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: rgba(244, 214, 220, 0.42);
+    border: 1px solid rgba(217, 140, 154, 0.45);
+    color: var(--danger-text);
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: none;
+}
+
+#trainings-list .card button:hover {
+    background: rgba(244, 214, 220, 0.82);
+    border-color: var(--quartz-strong);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -6px rgba(217, 140, 154, 0.4);
+}
+
+#form-feedback {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--on-mint);
+    min-height: 22px;
+}
+
+/* =========================================================
+   Grid responsive (Mobile-First) y animaciones
+   ========================================================= */
+.grid,
+.grid-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
+@media (min-width: 768px) {
+    body {
+        padding: 40px 28px;
+    }
 
+    .nav,
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
 
+    .grid,
+    .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
