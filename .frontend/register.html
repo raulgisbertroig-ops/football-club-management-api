@@ -1,10 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear cuenta - Football Management</title>
+    <link rel="stylesheet" href="css/styles.css"/>
 </head>
 <body>
-$END$
+<main class="container">
+    <section class="card">
+        <h1>Crear una cuenta de entrenador</h1>
+        <form id="register-form">
+            <div class="field">
+                <label for="reg-username">Usuario</label>
+                <input id="reg-username" name="username" type="text" required placeholder="Ej: raul.benjamin"/>
+            </div>
+            <div class="field">
+                <label for="reg-password">Contraseña</label>
+                <input id="reg-password" name="password" type="password" minlength="6" required/>
+            </div>
+            <button type="submit">Registrame y entrar</button>
+            <p id="form-feedback"></p>
+        </form>
+        <p style="text-align: center; margin-top: 16px;">
+            ¿Ya tienes cuenta? <a href="index.html" style="font-weight: 700; color: var(--on-mint);">Iniciar sesión</a>
+        </p>
+    </section>
+</main>
+<script src="js/auth.js" defer></script>
 </body>
 </html>

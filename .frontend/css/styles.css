@@ -67,10 +67,11 @@ body {
     /* Iluminación difusa de estudio en degradados pastel */
     background-color: var(--cream-bg);
     background-image:
-            linear-gradient(160deg, rgba(251, 248, 243, 0.78), rgba(227, 219, 247, 0.65)),
-            url("../img/hero-football.jpg");
-    background-size: cover;
-    background-position: center;
+            radial-gradient(circle at 12% 14%, rgba(205, 236, 224, 0.72) 0%, transparent 45%),
+            radial-gradient(circle at 86% 18%, rgba(244, 214, 220, 0.68) 0%, transparent 46%),
+            radial-gradient(circle at 74% 86%, rgba(227, 219, 247, 0.72) 0%, transparent 48%),
+            linear-gradient(160deg, var(--cream-bg) 0%, var(--cream-deep) 100%);
+    background-attachment: fixed;
 }
 
 /* Arcos arquitectónicos surrealistas en el fondo (CSS puro) */
@@ -90,7 +91,7 @@ body::before {
     left: -130px;
     border: 26px solid rgba(205, 236, 224, 0.55);
     box-shadow: inset 0 10px 28px rgba(255, 255, 255, 0.75);
-    filter: blur(0.5px);
+    filter: blur(1px);
 }
 
 body::after {
@@ -450,4 +451,128 @@ button:disabled {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+
+    /* Acciones dentro de cada tarjeta de entrenamiento */
+    .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .card-actions .btn-card {
+        width: auto;
+        min-height: 38px;
+        padding: 0 18px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        text-decoration: none;
+    }
+
+    #trainings-list .card .card-actions button {
+        margin-top: 0;
+    }
+
+    /* Tabla de clasificación responsive */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 14px;
+    }
+
+    .standings-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+    }
+
+    .standings-table th,
+    .standings-table td {
+        padding: 12px 10px;
+        text-align: center;
+        border-bottom: 1px solid var(--border-soft);
+    }
+
+    .standings-table thead th {
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        background-color: rgba(205, 236, 224, 0.35);
+    }
+
+    .standings-table tbody tr:hover {
+        background-color: rgba(227, 219, 247, 0.28);
+    }
+
+    .standings-table tbody td:nth-child(3) {
+        font-weight: 800;
+        color: var(--on-mint);
+    }
+
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 16px;
+        border: 1px solid var(--border-soft);
+        background-color: var(--ceramic-input);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.95rem;
+        box-shadow: inset 0 2px 4px rgba(82, 72, 98, 0.04);
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    select {
+        height: 50px;
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 92px;
+    }
+
+    select:focus,
+    textarea:focus {
+        outline: none;
+        background-color: #ffffff;
+        border-color: var(--mint-accent-hover);
+        box-shadow: 0 0 0 4px rgba(127, 212, 179, 0.28);
+    }
+
+    .profile-avatar-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
+
+    .avatar-preview {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--border-glass);
+        background: linear-gradient(135deg, var(--mint-pale), var(--lavender-light));
+        box-shadow: var(--shadow-studio);
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -14,6 +14,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "app_users")
 @Getter
@@ -39,4 +41,17 @@ public class AppUser {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "team_id")
     private Team team;
+    private String firstName;
+    private String lastName;
+    private LocalDate birthDate;
+    private String email;
+    private String city;
+    private String licenseLevel;
+    private String preferredFormation;
+
+    @Column(length = 500)
+    private String bio;
+
+    @Column(columnDefinition = "MEDIUMTEXT")
+    private String photoUrl;
 }

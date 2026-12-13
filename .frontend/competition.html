@@ -1,10 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Liga y Clasificación - DTFutbol</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-$END$
+<header class="nav">
+    <strong>DTFutbol · Panel Técnico</strong>
+    <nav class="nav-links">
+        <a href="dashboard.html">Inicio</a>
+        <a href="profile.html">Mi Perfil</a>
+        <a href="teams.html">Equipos</a>
+        <a href="players.html">Plantilla</a>
+        <a href="trainings.html">Entrenamientos</a>
+        <a href="competition.html">Liga</a>
+        <a href="dashboard.html">Pizarra</a>
+        <a href="#" id="logout-link">Salir</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Liga y Clasificación</h1>
+
+    <section class="card">
+        <h2>Tabla Clasificatoria - Benjamin F7 Montsià</h2>
+        <p id="standings-feedback">Cargando clasificación...</p>
+
+        <div class="table-wrapper">
+            <table class="standings-table">
+                <thead>
+                <tr>
+                    <th>Pos</th>
+                    <th>Equipo</th>
+                    <th>Pts</th>
+                    <th>PJ</th>
+                    <th>PG</th>
+                    <th>PE</th>
+                    <th>PP</th>
+                    <th>GF</th>
+                    <th>GC</th>
+                    <th>DG</th>
+                </tr>
+                </thead>
+                <tbody id="standings-body"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="js/auth.js" defer></script>
+<script src="js/competition.js" defer></script>
 </body>
 </html>

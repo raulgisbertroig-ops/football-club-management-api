@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - DTFutbol</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="class">
+    <strong>DTFutbol · Panel Técnico</strong>
+    <nav class="nav-links">
+        <a href="dashboard.html">Inicio</a>
+        <a href="teams.html">Equipos</a>
+        <a href="players.html">Plantilla</a>
+        <a href="trainings.html">Entrenamientos</a>
+        <a href="competition.html">Liga</a>
+        <a href="board.html">Pizarra</a>
+        <a href="profile.html">Mi Perfil</a>
+        <a href="#" id="logout-link">Salir</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Configuración del Entrenador</h1>
+
+    <section class="card">
+        <h2>Perfil personal y deportivo</h2>
+        <form id="profile-form">
+            <div class="profile-avatar-row">
+                <img id="avatar-preview" class="avatar-preview" src="" alt="Foto de perfil"/>
+                <div class="field" style="flex: 1; margin-bottom: 0;">
+                    <label for="photo-file">Foto de perfil</label>
+                    <input id="photo-file" type="file" accept="image/*">
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="firstName">Nombre</label>
+                    <input id="firstName" type="text" placeholder="Nombre"/>
+                </div>
+                <div class="field">
+                    <label for="lastName">Apellido</label>
+                    <input id="lastName" type="text" placeholder="Apellido"/>
+                </div>
+                <div class="field">
+                    <label for="birthDate">Fecha de nacimiento</label>
+                    <input id="birthDate" type="date" placeholder="Fecha de nacimiento"/>
+                </div>
+                <div class="field">
+                    <label for="email">Correo electrónico</label>
+                    <input id="email" type="email" placeholder="ejemplo@club.es"/>
+                </div>
+                <div class="field">
+                    <label for="city">Ciudad</label>
+                    <input id="city" type="text" placeholder="Ej: Santa Bàrbara"/>
+                </div>
+                <div class="field">
+                    <label for="teamId">Equipo actual</label>
+                    <select id="teamId"></select>
+                </div>
+                <div class="field">
+                    <label for="licenseLevel">Titulación / Licencia/</label>
+                    <select id="licenseLevel">
+                        <option value="">Seleccionar licencia...</option>
+                        <option value="MONITOR">Monitor Fútbol Base</option>
+                        <option value="UEFA_C">UEFA C / Nivel 1</option>
+                        <option value="UEFA_B">UEFA B / Nivel 2</option>
+                        <option value="UEFA_C">UEFA A / Nivel 3</option>
+                        <option value="UEFA_PRO">UEFA PRO</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="preferredFormation">Sistema táctico favorito</label>
+                    <input id="preferredFormation" type="text" placeholder="Ej: 1-3-2-1 (F7) / 1-4-3-3 (F11)"/>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="bio">Filosofía de juego / Biografía corta</label>
+                <textarea id="bio" rows="3"
+                          placeholder="Ej: Entrenador de fútbol base enfocado en salida de balón y formación integral."></textarea>
+            </div>
+
+            <button type="submit">Guardar perfil</button>
+            <p id="profile-feedback"></p>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Trayectoria y Títulos</h2>
+        <form id="achievement-form">
+            <div class="grid">
+                <div class="field">
+                    <label for="ach-season">Temporada</label>
+                    <input id="ach-season" type="text" required placeholder="Ej: 2025/2026"/>
+                </div>
+                <div class="field">
+                    <label for="ach-club">Club / Equipo entrenado</label>
+                    <input id="ach-club" type="text" required placeholder="Ej: CF Santa Bàrbara"/>
+                </div>
+                <div class="field">
+                    <label for="ach-category">Categoría</label>
+                    <input id="ach-category" type="text" required placeholder="Ej: Benjamín F7"/>
+                </div>
+                <div class="field">
+                    <label for="ach-ranking">Posición final</label>
+                    <input id="ach-ranking" type="number" min="1" placeholder="Ej: 1"/>
+                </div>
+            </div>
+            <div class="field">
+                <label for="ach-trophy">Título o logro (opcional)</label>
+                <input id="ach-trophy" type="text" placeholder="Ej: Campeón Liga Montsià / Torneo Comarcal"/>
+            </div>
+            <button type="submit">Añadir a mi trayectoria</button>
+            <p id="achievement-feedback"></p>
+        </form>
+
+        <div id="achievements-list" class="grid" style="margin-top: 20px;"></div>
+    </section>
+
+    <section class="card">
+        <h2>Cambiar contraseña</h2>
+    <form id="password-form">
+        <div class="grid">
+            <div class="field">
+                <label for="currentPassword">Contraseña actual</label>
+                <input id="currentPassword" type="password" required/>
+            </div>
+            <div class="field">
+                <label for="newPassword">Nueva Contraseña</label>
+                <input id="newPassword" type="password" minlength="6" required/>
+            </div>
+        </div>
+        <button type="submit">Actualizar contraseña</button>
+        <p id="password-feedback"></p>
+    </form>
+    </section>
+    </main>
+
+<script src="js/auth.js" defer></script>
+<script src="js/profile.js" defer></script>
+</body>
+</html>

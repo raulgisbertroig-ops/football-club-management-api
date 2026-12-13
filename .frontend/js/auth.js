@@ -52,6 +52,43 @@ if (loginForm) {
     });
 }
 
+const registerForm = document.getElementById("register-form");
+if (registerForm) {
+    registerForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const username = document.getElementById("reg-username").value.trim();
+        const password = document.getElementById("reg-password").value;
+        const feedback = document.getElementById("form-feedback");
+
+        try {
+            const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({username, password}), // Add email here once supported by backend
+            });
+
+            const message = await response.text();
+
+            if (!response.ok) {
+                throw new Error(message || `Error HTTP: ${response.status}`);
+            }
+
+            if (feedback) {
+                feedback.textContent = "Cuenta creada correctamente. Redirigiendo al login...";
+            }
+            window.location.href = "index.html";
+        } catch (error) {
+            console.error(error);
+            if (feedback) {
+                feedback.textContent = error.message;
+            } else {
+                alert(error.message);
+            }
+        }
+    })
+
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     const logoutLink = document.getElementById("logout-link");
     if (logoutLink) {

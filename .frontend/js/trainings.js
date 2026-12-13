@@ -45,33 +45,47 @@ async function loadTrainings() {
     }
 }
 
+function createTrainingCard(training) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = training.objective ?? training.title ?? "Sesión sin objetivo";
+
+    const dateEl = document.createElement("p");
+    dateEl.textConent = training.date ?? training.sessionDate ?? "Sin fecha";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const openLink = document.createElement("a");
+    openLink.href = `training-detail.html?id=${training.id}`;
+    openLink.className = "btn btn-card";
+    openLink.textContent = "Abrir ficha";
+
+    const deleteBtn = document.createElement("Button");
+    deleteBtn.type = "button";
+    deleteBtn.textContent = "Eliminar";
+    deleteBtn.addEventListener("click", () => deleteTraining(training.id));
+
+actions.append(openLink, deleteBtn);
+card.append(title, dateEl, actions);
+
+return card;
+
+}
+
 function renderTrainings(container, trainings) {
     container.textContent = "";
 
-    if (trainings.length === 0) {
+    if (trainings.lenght === 0) {
         const emptyMessage = document.createElement("p");
         emptyMessage.textContent = "Todavía no hay sesiones de entrenamiento registradas.";
-        container.appendChild(emptyMessage);
+        container.append(emptyMessage);
         return;
     }
-
     trainings.forEach((training) => {
-        const card = document.createElement("article");
-        card.className = "card";
-
-        const title = document.createElement("h3");
-        title.textContent = training.objective ?? training.title ?? "Sesión sin objetivo";
-
-        const dateEl = document.createElement("p");
-        dateEl.textContent = training.date ?? training.sessionDate ?? "Sin fecha";
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.type = "button";
-        deleteBtn.textContent = "Eliminar";
-        deleteBtn.addEventListener("click", () => deleteTraining(training.id));
-
-        card.append(title, dateEl, deleteBtn);
-        container.appendChild(card);
+        container.appendChild(createTrainingCard(training));
     });
 }
 
@@ -170,7 +184,7 @@ async function suggestObjectiveWithAI() {
     };
 
     aiBtn.disabled = true;
-    aiBtn.textContent = "Generado con IA...";
+    aiBtn.textContent = "Generando con IA...";
     feedback.textContent = "Consultando a Google Gemini...";
 
     try {
@@ -196,7 +210,7 @@ async function suggestObjectiveWithAI() {
         objectiveInput.value = data.objective;
         feedback.textContent = "Objetivo generado por IA. Puedes editarlo o pulsar Guardar. ";
     } catch (error) {
-        console.error("Error generado objetivo con IA:", error);
+        console.error("Error generado objetivo con IA:");
         feedback.textContent = "No se pudo generar el objetivo con IA. Revisa la consola o Render.";
     } finally {
         aiBtn.disabled = false;
