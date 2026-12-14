@@ -64,7 +64,7 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @DeleteMapping("/achievements/{id{")
+    @DeleteMapping("/achievements/{id}")
     public ResponseEntity<Void> deleteAcievement(
             Authentication authentication,
             @PathVariable Long id) {
