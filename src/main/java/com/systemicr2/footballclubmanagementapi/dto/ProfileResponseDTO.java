@@ -14,7 +14,7 @@ public class ProfileResponseDTO {
     private LocalDate birthDate;
     private String email;
     private String city;
-    private long teamId;
+    private Long teamId;
     private String licenseLevel;
     private String preferredFormation;
     private String bio;

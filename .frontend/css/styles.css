@@ -559,6 +559,25 @@ button:disabled {
         background: linear-gradient(135deg, var(--mint-pale), var(--lavender-light));
         box-shadow: var(--shadow-studio);
     }
+
+    .btn-danger-soft {
+        width: auto;
+        min-height: 38px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: rgba(217, 214, 220, 0.42) ;
+        border: 1px solid rgba(217, 140, 154, 0.45);
+        color: var(--danger-text);
+        font-size: 0.84rem;
+        font-weight: 700;
+        box-shadow: none;
+    }
+
+    .btn-danger-soft:hover {
+        background: rgba(244, 214, 220, 0.82);
+        border-color: var(--quartz-strong);
+        box-shadow: 0 8px 18px -6px rgba(217, 140, 154, 0.4);
+    }
 }
 
 

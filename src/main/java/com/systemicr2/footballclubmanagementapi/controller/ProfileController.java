@@ -65,7 +65,7 @@ public class ProfileController {
     }
 
     @DeleteMapping("/achievements/{id}")
-    public ResponseEntity<Void> deleteAcievement(
+    public ResponseEntity<Void> deleteAchievement(
             Authentication authentication,
             @PathVariable Long id) {
         profileService.deleteAchievement(authentication.getName(), id);

@@ -1,5 +1,6 @@
 package com.systemicr2.footballclubmanagementapi.controller;
 
+import com.systemicr2.footballclubmanagementapi.dto.TeamSummaryDTO;
 import com.systemicr2.footballclubmanagementapi.model.Team;
 import com.systemicr2.footballclubmanagementapi.service.TeamService;
 import lombok.RequiredArgsConstructor;
@@ -38,7 +39,10 @@ public class TeamController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Team>> getAllTeams() {
-        return ResponseEntity.ok(teamService.getAllTeams());
+    public ResponseEntity<List<TeamSummaryDTO>> getAllTeams() {
+        List<TeamSummaryDTO> teams = teamService.getAllTeams().stream()
+                .map(team -> new TeamSummaryDTO(team.getId(), team.getName()))
+                .toList();
+        return ResponseEntity.ok(teams);
     }
 }
