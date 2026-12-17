@@ -1,6 +1,7 @@
 package com.systemicr2.footballclubmanagementapi.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -27,6 +28,22 @@ public class TrainingSession {
     private Long id;
 
     private String objective;
+
+    @Column(columnDefinition = "TEXT")
+    private String warmUp;
+
+    @Column(columnDefinition = "TEXT")
+    private String mainPart;
+
+    @Column(columnDefinition = "TEXT")
+    private String coolDown;
+
+    @Column(columnDefinition = "TEXT")
+    private String equipment;
+
+    @Column(columnDefinition = "TEXT")
+    private String coachingPoints;
+
     private LocalDate date;
     private int durationMinutes;
 

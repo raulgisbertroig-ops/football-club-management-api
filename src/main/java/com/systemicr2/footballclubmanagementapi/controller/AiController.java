@@ -1,6 +1,7 @@
 package com.systemicr2.footballclubmanagementapi.controller;
 
 import com.systemicr2.footballclubmanagementapi.dto.AiObjectiveRequestDTO;
+import com.systemicr2.footballclubmanagementapi.dto.AiTrainingTemplateDTO;
 import com.systemicr2.footballclubmanagementapi.service.GeminiService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -21,15 +22,22 @@ public class AiController {
     private final GeminiService geminiService;
 
     @PostMapping("/suggest-objective")
-    public ResponseEntity<Object> suggestObjective(
+    public ResponseEntity<Map<String, String>> suggestObjective(
             @RequestBody(required = false) AiObjectiveRequestDTO request) {
 
-        Integer duration = (request != null) ? request.durationMinutes() : 90;
-        String focus = (request != null) ? request.focus() : null;
-
         log.info("Generating AI training objective");
-        String objective = geminiService.suggestTrainingObjective(duration, focus);
+        String objective = geminiService.suggestTrainingObjective(request);
 
         return ResponseEntity.ok(Map.of("objective", objective));
+    }
+
+    @PostMapping("/generate-template")
+    public ResponseEntity<AiTrainingTemplateDTO> generateTemplate(
+            @RequestBody(required = false) AiObjectiveRequestDTO request) {
+
+        log.info("Generating AI training template");
+        AiTrainingTemplateDTO template = geminiService.generateTrainingTemplate(request);
+
+        return ResponseEntity.ok(template);
     }
 }

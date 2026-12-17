@@ -97,5 +97,32 @@ document.addEventListener("DOMContentLoaded", () => {
             logout();
         });
     }
+
+    const loginFormEl= document.getElementById("login-form");
+    if (loginFormEl && getToken()) {
+        window.location.href = "dashboard.html";
+        return;
+    }
+
+    const authTabs = document.querySelectorAll("[data-auth-tabs]");
+    const registerFormEl = document.getElementById("register-form");
+
+    if (authTabs.length > 0 && loginFormEl && registerFormEl) {
+        authTabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+            const target = tab.dataset.authTab;
+            const isLogin = target === "login";
+
+            authTabs.forEach((btn) => {
+                const active = btn === tab;
+                btn.classList.toggle("is-active", active);
+                btn.setAttribute("aria-selected", String(active));
+            });
+
+            loginFormEl.classList.toggle("is-hidden", !isLogin);
+            registerFormEl.classList.toggle("is-hidden", !isLogin);
+            });
+        });
+    }
 });
 

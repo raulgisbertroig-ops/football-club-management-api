@@ -15,6 +15,18 @@ const DEFAULT_AVATAR =
 
 let currentPhotoUrl = null;
 
+function updateAvatarUI(photoUrl) {
+    const avatarPreview = document.getElementById("avatar-preview");
+    const avatarUpload = document.getElementById("avatar-upload");
+
+    if (avatarPreview) {
+        avatarPreview.src = photoUrl || DEFAULT_AVATAR;
+    }
+    if (avatarUpload) {
+        avatarUpload.classList.toggle("has-photo", Boolean(photoUrl));
+    }
+}
+
 function authHeaders(withJson = true) {
     const headers = {
         "Authorization": `Bearer ${getToken()}`,
@@ -90,13 +102,23 @@ async function loadTeams() {
     }
 }
 
-async function loadProfile() {
+function updateAvatarUI(photoUrl) {
     const avatarPreview = document.getElementById("avatar-preview");
-    const feedback = document.getElementById("profile-feedback");
+    const avatarUpload = document.getElementById("avatar-upload");
 
     if (avatarPreview) {
-        avatarPreview.src = DEFAULT_AVATAR;
+        avatarPreview.src = photoUrl || DEFAULT_AVATAR;
     }
+    if (avatarUpload) {
+        avatarUpload.classList.toggle("has-photo", Boolean(photoUrl));
+    }
+}
+
+async function loadProfile() {
+    const feedback = document.getElementById("profile-feedback");
+    const nameEl = document.getElementById("profile-display-name");
+
+    updateAvatarUI(null);
 
     try {
         const response = await fetch(PROFILE_ENDPOINT, {
@@ -120,8 +142,11 @@ async function loadProfile() {
         document.getElementById("bio").value = data.bio ?? "";
 
         currentPhotoUrl = data.photoUrl || null;
-        if (avatarPreview) {
-            avatarPreview.src = currentPhotoUrl || DEFAULT_AVATAR;
+        updateAvatarUI(currentPhotoUrl);
+
+        if (nameEl) {
+            const fullName = [data.firstName, data.lastName].filter(Boolean).join(" ");
+            nameEl.textContent = fullName || data.username || "Tu foto de perfil";
         }
     } catch (error) {
         console.error("Error cargando el perfil:", error);
@@ -134,16 +159,14 @@ async function loadProfile() {
 async function handlePhotoChange(event) {
     const file = event.target.files?.[0];
     const feedback = document.getElementById("profile-feedback");
-    const avatarPreview = document.getElementById("avatar-preview");
 
     if (!file) return;
 
     try {
         const base64Photo = await resizeImageToBase64(file, 300);
         currentPhotoUrl = base64Photo;
-        if (avatarPreview) {
-            avatarPreview.src = base64Photo;
-        }
+        updateAvatarUI(base64Photo);
+
         if (feedback) {
             feedback.textContent = "Foto cargada. Pulsa «Guardar perfil» para conservar el cambio.";
         }

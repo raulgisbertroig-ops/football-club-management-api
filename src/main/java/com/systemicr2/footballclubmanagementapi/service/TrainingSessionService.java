@@ -27,13 +27,10 @@ public class TrainingSessionService {
                 .orElseThrow(() -> new RuntimeException("Error: El equipo con ID " + requestDTO.teamId() + " no existe."));
 
         TrainingSession newSession = new TrainingSession();
-        newSession.setDate(requestDTO.date());
-        newSession.setDurationMinutes(requestDTO.durationMinutes());
-        newSession.setObjective(requestDTO.objective());
-        newSession.setTeam(realTeam);
+        applyRequestToSession(newSession, requestDTO, realTeam);
 
         TrainingSession savedSession = trainingSessionRepository.save(newSession);
-        log.info("Training Session ID {} created for team '{}'", savedSession.getId(), realTeam.getName());
+        log.info("Training session ID {} created for team '{}'", savedSession.getId(), realTeam.getName());
         return toResponseDTO(savedSession);
     }
 
@@ -45,10 +42,7 @@ public class TrainingSessionService {
         Team realTeam = teamRepository.findById(requestDTO.teamId())
                 .orElseThrow(() -> new RuntimeException("Error: El equipo con ID " + requestDTO.teamId() + " no existe."));
 
-        existingSession.setDate(requestDTO.date());
-        existingSession.setDurationMinutes(requestDTO.durationMinutes());
-        existingSession.setObjective(requestDTO.objective());
-        existingSession.setTeam(realTeam);
+        applyRequestToSession(existingSession, requestDTO, realTeam);
 
         TrainingSession updatedSession = trainingSessionRepository.save(existingSession);
         log.info("Training session ID {} updated", id);
@@ -71,14 +65,30 @@ public class TrainingSessionService {
         log.info("Training session ID {} deleted", id);
     }
 
+    private void applyRequestToSession(TrainingSession session, TrainingRequestDTO dto, Team team) {
+        session.setDate(dto.date());
+        session.setDurationMinutes(dto.durationMinutes());
+        session.setObjective(dto.objective());
+        session.setTeam(team);
+        session.setWarmUp(dto.warmUp());
+        session.setMainPart(dto.mainPart());
+        session.setCoolDown(dto.coolDown());
+        session.setEquipment(dto.equipment());
+        session.setCoachingPoints(dto.coachingPoints());
+    }
+
     private TrainingResponseDTO toResponseDTO(TrainingSession session) {
         return new TrainingResponseDTO(
                 session.getId(),
                 session.getDate(),
                 session.getDurationMinutes(),
                 session.getObjective(),
-                session.getTeam().getName()
+                session.getTeam().getName(),
+                session.getWarmUp(),
+                session.getMainPart(),
+                session.getCoolDown(),
+                session.getEquipment(),
+                session.getCoachingPoints()
         );
     }
 }
-

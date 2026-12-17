@@ -2,5 +2,9 @@ package com.systemicr2.footballclubmanagementapi.dto;
 
 public record AiObjectiveRequestDTO(
         Integer durationMinutes,
-        String focus
+        String focus,
+        String modality,
+        String ageGroup,
+        String competitveLevel,
+        Integer playersCount
 ) {}
