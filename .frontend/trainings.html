@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,9 +22,43 @@
         <h2>Nueva sesión</h2>
         <form id="trainings-form">
             <div class="field">
+                <label for="ai-modality">Modalidad</label>
+                <select id="ai-modality">
+                    <option value="F7">Fútbol 7 (F7)</option>
+                    <option value="F8">Fútbol 8 (F8)</option>
+                    <option value="F11"> selected>Fútbol 11 (F11)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="ai-age-group">Categoría / Edad</label>
+                <select id="ai-age-group">
+                    <option value="Prebenjamín (6-7)">Prebenjamín (6-7)</option>
+                    <option value="Benjamin (8-9)">Benjamín (8-9)</option>
+                    <option value="Alevín (10-11)">Alevín (10-11)</option>
+                    <option value="Infantil (12-13)">Infantil (12-13)</option>
+                    <option value="Cadete (14-15)">Cadete (14-15) </option>
+                    <option value="juvenil (16-18)">juvenil (16-18)</option>
+                    <option value="Senior (+18)">Senior (+18)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="ai-level">Nivel competitivo</label>
+                <select id="ai-level">
+                    <option value="INCLUSIVE">Base Inclusivo / Formativo</option>
+                    <option value="FEDERATED">Base Federado</option>
+                    <option value="ELITE">Base Élite / Competitivo</option>
+                    <option value="AMATEUR" selected>F11 Amateur</option>
+                    <option value="SEMI_PRO">F11 Semiprofesional</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="ai-players-count">Jugadores disponibles (opcional)</label>
+                <input id="ai-players-count" type="number" min="4" max="30" placeholder="Ej: 14" />
+            </div>
+            <div class="field">
                 <label for="ai-focus">Enfoque táctico (opcional para IA)</label>
                 <input id="ai-focus" name="ai-focus" type="text" placeholder="Ej: presión alta, salida de balón..."/>
-                <button type="button" id="ai-suggest-btn">✨ Sugerir objetivo con IA</button>
+                <button type="button" id="ai-template-btn">✨ Generar plantilla técnica con IA</button>
             </div>
             <div class="field">
                 <label for="objective">Objetivo</label>
@@ -42,6 +76,27 @@
                 <label for="teamId">ID del Equipo</label>
                 <input id="teamId" name="teamId" type="number" min="1" value="1" required/>
             </div>
+            <div class="field">
+                <label for="warmUp">Calentamiento</label>
+                <textarea id="warmUp" name="warmUp" rows="3" placeholder="Ej: Rondo de activación y movilidad..."></textarea>
+            </div>
+            <div class="field">
+                <label for="mainPart">Parte principal (ejercicios y reglas)</label>
+                <textarea id="mainPart" name="mainPart" rows="5" placeholder="Ej: Juego de posición 6v6 + comodines..."></textarea>
+            </div>
+            <div class="field">
+                <label for="coolDown">Vuelta a la calma</label>
+                <textarea id="coolDown" name="coolDown" rows="2" placeholder="Ej: Estiramientos suaves y feedback..."></textarea>
+            </div>
+            <div class="field">
+                <label for="equipment">Material necesario</label>
+                <textarea id="equipment" name="equipment" rows="2" placeholder="Ej: 12 balones, 16 conos, 2 juegos de petos..."></textarea>
+            </div>
+            <div class="field">
+                <label for="coachingPoints">Consignas del entrenador</label>
+                <textarea id="coachingPoints" name="coachingPoints" rows="3" placeholder="Ej: Orientar el cuerpo antes de recibir..."></textarea>
+            </div>
+
             <button type="submit" id="submit-btn">Guardar</button>
             <p id="form-feedback"></p>
         </form>
@@ -50,6 +105,27 @@
         <h2>Listado</h2>
         <div id="trainings-list" class="grid"></div>
     </section>
+    <dialog id="training-detail-modal" class="card">
+        <h2 id="modal-objective">Ficha técnica</h2>
+        <p id="modal-meta"></p>
+
+        <h3>Calentamiento</h3>
+        <p id="modal-warmUp"></p>
+
+        <h3>Parte principal</h3>
+        <p id="modal-mainPart"></p>
+
+        <h3>Vuelta a la calma</h3>
+        <p id="modal-coolDown"></p>
+
+        <h3>Material necesario</h3>
+        <p id="modal-equipment"></p>
+
+        <h3>Consignas del entrenador</h3>
+        <p id="modal-coachingPoints"></p>
+
+        <button type="button" id="modal-close-btn">Cerrar ficha</button>
+    </dialog>
 </main>
 <script src="js/auth.js" defer></script>
 <script src="js/trainings.js" defer></script>

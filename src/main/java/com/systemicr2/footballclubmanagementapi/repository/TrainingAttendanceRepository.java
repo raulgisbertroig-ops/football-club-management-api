@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface TrainingAttendanceRepository extends JpaRepository<TrainingAttendance, Long> {
-
+    void deleteByTrainingSessionId(Long trainingSessionId);
 }

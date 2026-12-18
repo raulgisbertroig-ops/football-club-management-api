@@ -6,6 +6,7 @@ import com.systemicr2.footballclubmanagementapi.model.Team;
 import com.systemicr2.footballclubmanagementapi.model.TrainingSession;
 import com.systemicr2.footballclubmanagementapi.repository.TeamRepository;
 import com.systemicr2.footballclubmanagementapi.repository.TrainingSessionRepository;
+import com.systemicr2.footballclubmanagementapi.repository.TrainingAttendanceRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
@@ -20,6 +21,7 @@ public class TrainingSessionService {
 
     private final TrainingSessionRepository trainingSessionRepository;
     private final TeamRepository teamRepository;
+    private final TrainingAttendanceRepository trainingAttendanceRepository;
 
     @Transactional
     public TrainingResponseDTO createTrainingSession(TrainingRequestDTO requestDTO) {
@@ -60,7 +62,7 @@ public class TrainingSessionService {
         if (!trainingSessionRepository.existsById(id)) {
             throw new RuntimeException("Error: No se puede borrar. La sesión con ID " + id + " no existe.");
         }
-
+        trainingAttendanceRepository.deleteByTrainingSessionId(id);
         trainingSessionRepository.deleteById(id);
         log.info("Training session ID {} deleted", id);
     }
