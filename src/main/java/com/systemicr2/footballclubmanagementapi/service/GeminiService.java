@@ -74,7 +74,13 @@ public class GeminiService {
 
         try {
             String cleanJson = rawJson.replace("```json", "").replace("```", "").trim();
-            return objectMapper.readValue(cleanJson, AiTrainingTemplateDTO.class);
+            AiTrainingTemplateDTO template = objectMapper.readValue(cleanJson, AiTrainingTemplateDTO.class);
+
+            if (template.objective() == null || template.objective().isBlank()) {
+                log.error("Gemini JSON did not match AiTrainingTemplateDTO fields. Raw JSON: {}", cleanJson);
+                throw new RuntimeException("La IA devolvió una plantilla incompleta. Inténtalo de nuevo.");
+            }
+            return template;
         } catch (Exception ex) {
             log.error("Failed to parse AI training template JSON: {}", rawJson, ex);
             throw new RuntimeException("No se pudo interpretar la plantilla generada por la IA.");
@@ -124,7 +130,26 @@ public class GeminiService {
         ));
 
         if (jsonMode) {
-            requestBody.put("generationConfig", Map.of("responseMimeType", "application/json"));
+            Map<String, Object> templateSchema = Map.of(
+                    "type", "OBJECT",
+                    "properties", Map.of(
+                            "objective", Map.of("type", "STRING"),
+                            "warmUp", Map.of("type", "STRING"),
+                            "mainPart", Map.of("type", "STRING"),
+                            "coolDown", Map.of("type", "STRING"),
+                            "equipment", Map.of("type", "STRING"),
+                            "coachingPoints", Map.of("type", "STRING")
+                    ),
+                    "required", List.of(
+                            "objective", "warmUp", "mainPart",
+                            "coolDown", "equipment", "coachingPoints"
+                    )
+            );
+
+            requestBody.put("generationConfig", Map.of(
+                    "responseMimeType", "application/json",
+                    "responseSchema", templateSchema
+            ));
         }
 
         try {
@@ -168,9 +193,10 @@ public class GeminiService {
     }
 
     private String resolveCompetitiveLevel(AiObjectiveRequestDTO request) {
-        return (request != null && request.competitveLevel() != null && !request.competitveLevel().isBlank())
-                ? request.competitveLevel().trim()
-                : "AMATEUR";    }
+        return (request != null && request.competitiveLevel() != null && !request.competitiveLevel().isBlank())
+                ? request.competitiveLevel().trim()
+                : "AMATEUR";
+    }
 
     private String resolvePlayersInfo(AiObjectiveRequestDTO request) {
         return (request != null && request.playersCount() != null && request.playersCount() > 0)
@@ -193,8 +219,15 @@ public class GeminiService {
                 .orElseThrow(() -> new RuntimeException("Respuesta vacía o no válida de la IA."));
     }
 
-    private record GeminiResponse(List<Candidate> candidates) {}
-    private record Candidate(Content content) {}
-    private record Content(List<Part> parts) {}
-    private record Part(String text) {}
+    private record GeminiResponse(List<Candidate> candidates) {
+    }
+
+    private record Candidate(Content content) {
+    }
+
+    private record Content(List<Part> parts) {
+    }
+
+    private record Part(String text) {
+    }
 }

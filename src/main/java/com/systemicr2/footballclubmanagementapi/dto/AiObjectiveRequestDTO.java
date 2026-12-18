@@ -5,6 +5,6 @@ public record AiObjectiveRequestDTO(
         String focus,
         String modality,
         String ageGroup,
-        String competitveLevel,
+        String competitiveLevel,
         Integer playersCount
 ) {}

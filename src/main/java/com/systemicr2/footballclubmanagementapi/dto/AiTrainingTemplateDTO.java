@@ -1,9 +1,10 @@
 package com.systemicr2.footballclubmanagementapi.dto;
 
 public record AiTrainingTemplateDTO(
-        String focus,
-        String modality,
-        String ageGroup,
-        String competitiveLevel,
-        String playersCount
+        String objective,
+        String warmUp,
+        String mainPart,
+        String coolDown,
+        String equipment,
+        String coachingPoints
 ) {}
