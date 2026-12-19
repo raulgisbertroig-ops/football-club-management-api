@@ -14,4 +14,7 @@ public interface PlayerRepository extends JpaRepository<Player, Long> {
 
     Optional<Player> findByDni(String dni);
 
+    boolean existsByTeamIdAndShirtNumberAndStatusNotAndIdNot(
+            Long teamId, Integer shirtNumber, String status, Long id);
+
 }

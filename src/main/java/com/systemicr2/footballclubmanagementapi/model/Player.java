@@ -32,7 +32,7 @@ public class Player {
     private Long id;
 
     @NotBlank(message = "El DNI es obligatorio")
-    @Column(nullable = false, unique = true)
+    @Column(unique = true)
     private String dni;
 
     @Column(name = "salary", precision = 10, scale = 2)

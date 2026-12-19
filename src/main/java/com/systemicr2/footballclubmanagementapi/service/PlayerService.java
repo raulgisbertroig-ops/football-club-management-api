@@ -69,19 +69,52 @@ public class PlayerService {
 
     @Transactional
     public Player updatePlayer(Long id, Player playerDetails) {
-        Player existingPlayer = getPlayerById(id);
-        existingPlayer.setName(playerDetails.getName());
-        existingPlayer.setPosition(playerDetails.getPosition());
+        Player existing = playerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Jugador no encontrado con ID: " + id));
 
-        Player updatedPlayer = playerRepository.save(existingPlayer);
-        log.info("Player ID {} updated", id);
-        return updatedPlayer;
+        if (playerDetails.getName() != null && !playerDetails.getName().isBlank()) {
+            existing.setName(playerDetails.getName().trim());
+        }
+
+        if (playerDetails.getPosition() != null && !playerDetails.getPosition().isBlank()) {
+            existing.setPosition(playerDetails.getPosition().trim());
+        }
+
+        if (playerDetails.getStatus() != null && !playerDetails.getStatus().isBlank()) {
+            String normalizedStatus = playerDetails.getStatus().trim().toUpperCase();
+            if (!normalizedStatus.equals("CONVOCADO")
+                    && !normalizedStatus.equals("NO_CONVOCADO")
+                    && !normalizedStatus.equals("BAJA")
+                    && !normalizedStatus.equals("ALTA")) {
+                throw new IllegalArgumentException("Estado no válido: " + normalizedStatus);
+            }
+            existing.setStatus(normalizedStatus);
+        }
+
+        if (playerDetails.getShirtNumber() != null) {
+            Integer newNumber = playerDetails.getShirtNumber();
+            if (newNumber < 1) {
+                throw new IllegalArgumentException("El dorsal debe ser mayor que 0.");
+            }
+            Long teamId = existing.getTeam() != null ? existing.getTeam().getId() : null;
+            if (teamId != null && playerRepository.existsByTeamIdAndShirtNumberAndStatusNotAndIdNot(
+                    teamId, newNumber, "BAJA", existing.getId())) {
+                throw new IllegalArgumentException(
+                        "El dorsal #" + newNumber + " ya está asignado a otro jugador activo del equipo.");
+            }
+            existing.setShirtNumber(newNumber);
+        }
+
+        return playerRepository.save(existing);
     }
 
     @Transactional
     public void deletePlayer(Long id) {
-        Player playerToDelete = getPlayerById(id);
-        playerRepository.delete(playerToDelete);
-        log.info("Player ID {} deleted", id);
+        Player existing = playerRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Jugador no encontrado con ID: " + id));
+
+        // Soft Delete: nunca borramos físicamente el jugador ni su historial
+        existing.setStatus("BAJA");
+        playerRepository.save(existing);
     }
 }
