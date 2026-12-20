@@ -720,11 +720,348 @@ textarea:focus {
     text-transform: uppercase;
     color: var(--text-secondary, #6b647d);
 }
+
 .auth-minimal .auth-card {
     width: 100%;
     max-width: 420px;
     justify-self: center;
 }
+
+dialog:not([open]) {
+    display: none; !important;
+}
+
+.sheet-modal {
+    margin: auto;
+    width: min(92vw, 760px);
+    max-height: 90vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 16px;
+    padding: 1.5rem;
+    background: #ffffff;
+    color: #1e293b;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.sheet-modal::backdrop {
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.sheet-header {
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+}
+
+.sheet-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #0f766e;
+    background: #ccfbf1;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}
+
+.sheet-meta {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-top: 0.35rem;
+}
+
+.sheet-phases {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.phase-box {
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: #f8fafc;
+    border-left: 5px solid #94a3b8;
+}
+
+.phase-box h3,
+.extra-box h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    color: #0f172a;
+}
+
+.phase-box p,
+.extra-box p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    white-space: pre-line;
+}
+
+.phase-warmup   { border-left-color: #f59e0b; background: #fffbeb; }
+.phase-main     { border-left-color: #10b981; background: #ecfdf5; }
+.phase-cooldown { border-left-color: #8b5cf6; background: #f5f3ff; }
+
+.sheet-extras {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.extra-box {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+}
+
+.sheet-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .sheet-extras {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+}
+
+    .sheet-modal,
+    .sheet-modal * {
+        visibility: visible;
+    }
+
+    .sheet-modal {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        max-height: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .sheet-actions {
+        display: none !important;
+    }
+
+    .team-hint {
+        font-size: 0.88rem;
+        color: #475569;
+        margin-top: 0.5rem;
+    }
+
+    .team-card-mine {
+        border: 2px solid #10b981;
+        background: #ecfdf5;
+    }
+
+    .team-card-head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .team-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        background: #e2e8f0;
+        color: #0f172a;
+        flex-shrink: 0;
+    }
+
+    .team-card-mine .team-badge {
+        background: #10b981;
+        color: #ffffff;
+    }
+
+    .team-role-tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.15rem 0.5rem;
+        border-radius: 999px;
+        margin-bottom: 0.25rem;
+    }
+
+    .tag-mine {
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .team-stats-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        font-size: 0.85rem;
+        color: #334155;
+        padding: 0.55rem 0.75rem;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.75);
+        margin-bottom: 0.85rem;
+    }
+
+    .teams-toolbar {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .teams-toolbar .field {
+        margin-bottom: 0;
+    }
+
+
+    @media (min-width: 768px) {
+        .teams-toolbar {
+            grid-template-columns: 1.2fr 1.2fr 1fr;
+            align-items: end;
+        }
+    }
+
+    .squad-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .squad-switcher {
+        min-width: 240px;
+        margin-bottom: 0;
+    }
+
+    .coach-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.85rem 1.15rem;
+        margin-bottom: 1rem;
+    }
+
+    .coach-pill {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: #0f766e;
+        color: #ffffff;
+    }
+
+    .coach-names {
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .squad-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .summary-chip {
+        font-size: 0.82rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .chip-called   { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .chip-uncalled { background: #f8fafc; color: #334155; }
+    .chip-inactive { background: #f1f5f9; color: #64748b; }
+
+    .player-card-head {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .player-number {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 0.92rem;
+        background: #e2e8f0;
+        color: #0f172a;
+        flex-shrink: 0;
+    }
+
+    .player-position {
+        font-size: 0.84rem;
+        color: #475569;
+    }
+
+    .status-pill {
+        margin-left: auto;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .status-convocado {
+        background: #ecfdf5;
+        border: 2px solid #10b981;
+    }
+    .status-convocado .player-number {
+        background: #10b981;
+        color: #ffffff;
+    }
+    .pill-convocado { background: #a7f3d0; color: #065f46; }
+
+    .status-no_convocado {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+    }
+    .pill-no_convocado { background: #f1f5f9; color: #475569; }
+
+    .status-baja {
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        opacity: 0.62;
+    }
+    .status-baja .player-number {
+        background: #cbd5e1;
+        color: #475569;
+    }
+    .pill-baja { background: #e2e8f0; color: #475569; }
+
+    .player-actions {
+        margin-top: 0.85rem;
+    }
+
+    .btn-muted {
+        opacity: 0.8;
+    }
+
 
 
 

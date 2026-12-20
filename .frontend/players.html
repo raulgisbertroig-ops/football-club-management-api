@@ -2,9 +2,78 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantilla - DTFutbol</title>
+    <link rel="stylesheet" href="css/styles.css"/>
 </head>
 <body>
+<header class="navbar">
+    <strong>DTFutbol · Área Técnica</strong>
+    <nav class="nav-links">
+        <a href="dashboard.html">Inicio</a>
+        <a href="profile.html">Mi Perfil</a>
+        <a href="teams.html">Equipos</a>
+        <a href="players.html">Plantilla</a>
+        <a href="trainings.html">Entrenamientos</a>
+        <a href="competition.html">Liga</a>
+        <a href="board.html">Pizarra</a>
+        <a href="#" id="logout-link">Salir</a>
+    </nav>
+</header>
 
+<main class="container">
+    <div class="squad-header">
+        <div>
+            <h1 id="squad-title">Plantilla</h1>
+            <p id="squad-mode-badge" class="team-hint"></p>
+        </div>
+
+        <div class="field squad-switcher">
+            <label for="squad-team-select">Equipo visualizado</label>
+            <select id="squad-team-select">
+                <option value="">Cargando equipos...</option>
+            </select>
+        </div>
+    </div>
+
+    <section class="card coach-bar" id="coach-section" hidden>
+        <span class="coach-pill">Coach</span>
+        <div id="coach-list" class="coach-names"></div>
+    </section>
+
+    <section class="card">
+        <div class="squad-summary" id="squad-summary">
+            <span class="summary-chip chip-called">Convocados: <strong id="count-called">0</strong></span>
+            <span class="summary-chip chip-uncalled">No convocados: <strong id="count-uncalled">0</strong></span>
+            <span class="summary-chip chip-inactive">Bajas: <strong id="count-inactive">0</strong></span>
+        </div>
+
+        <p id="players-status">Cargando plantilla...</p>
+        <div id="players-list" class="grid"></div>
+    </section>
+    </main>
+
+<script src="js/auth.js"></script>
+<script src="js/players.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
