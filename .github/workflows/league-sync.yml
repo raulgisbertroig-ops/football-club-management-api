@@ -3,9 +3,8 @@ name: League Sync (Sat & Sun 22:00)
 on:
   schedule:
     # 21:00 UTC = 22:00 en horario de invierno en España (CET)
-    # (En horario de verano CEST, 21:00 UTC equivale a las 23:00; usa "0 20 * * 0,6" si quieres 22:00 en verano)
+    # En horario de verano (CEST), 22:00 equivale a '0 20 * * 0,6'
     - cron: '0 21 * * 0,6'
-  # Permite lanzarlo a mano desde la pestaña Actions para probarlo cuando quieras
   workflow_dispatch:
 
 jobs:
@@ -25,15 +24,43 @@ jobs:
         run: |
           API_URL="https://footballclubmanagement-api-latest.onrender.com"
 
-          BODY=$(jq -n --arg u "$SYNC_USERNAME" --arg p "$SYNC_PASSWORD" '{username: $u, password: $p}')
-          TOKEN=$(curl -fsS --max-time 30 -X POST "$API_URL/api/auth/login" \
-            -H "Content-Type: application/json" \
-            -d "$BODY" | jq -r '.token')
+          echo "Longitudes -> usuario: ${#SYNC_USERNAME} | password: ${#SYNC_PASSWORD}"
 
-          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
-            echo "Error: no se pudo obtener el token JWT."
+          if [ -z "$SYNC_USERNAME" ] || [ -z "$SYNC_PASSWORD" ]; then
+            echo "Error: SYNC_USERNAME o SYNC_PASSWORD llegan vacíos desde GitHub Secrets."
             exit 1
           fi
 
-          curl -fsS --max-time 180 -X POST "$API_URL/api/league-sync" \
-            -H "Authorization: Bearer $TOKEN"
+          BODY=$(jq -n --arg u "$SYNC_USERNAME" --arg p "$SYNC_PASSWORD" '{username: $u, password: $p}')
+
+          LOGIN_STATUS=$(curl -sS --max-time 30 -o /tmp/login_resp.json -w "%{http_code}" \
+            -X POST "$API_URL/api/auth/login" \
+            -H "Content-Type: application/json" \
+            -d "$BODY")
+
+          if [ "$LOGIN_STATUS" != "200" ]; then
+            echo "Login falló con HTTP $LOGIN_STATUS. Respuesta del servidor:"
+            cat /tmp/login_resp.json
+            echo ""
+            exit 1
+          fi
+
+          TOKEN=$(jq -r '.token // empty' /tmp/login_resp.json)
+          rm -f /tmp/login_resp.json
+
+          if [ -z "$TOKEN" ]; then
+            echo "Error: el login devolvió 200 pero no incluyó el campo 'token'."
+            exit 1
+          fi
+
+          SYNC_STATUS=$(curl -sS --max-time 180 -o /tmp/sync_resp.json -w "%{http_code}" \
+            -X POST "$API_URL/api/league-sync" \
+            -H "Authorization: Bearer $TOKEN")
+
+          echo "Sync HTTP $SYNC_STATUS:"
+          cat /tmp/sync_resp.json
+          echo ""
+
+          if [ "$SYNC_STATUS" != "200" ]; then
+            exit 1
+          fi
