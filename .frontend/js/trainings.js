@@ -332,8 +332,19 @@ document.addEventListener("DOMContentLoaded", () => {
     if (templateBtn) templateBtn.addEventListener("click", generateTemplateWithAI);
 
     const closeModalBtn = document.getElementById("close-modal-btn");
+    const printModalBtn = document.getElementById("print-modal-btn");
     const modal = document.getElementById("training-detail-modal");
     if (closeModalBtn && modal) {
         closeModalBtn.addEventListener("click", () => modal.close());
+    }
+
+    if (printModalBtn) {
+        printModalBtn.addEventListener("click", () => window.print());
+    }
+
+    if (modal) {
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) modal.close();
+        });
     }
 });

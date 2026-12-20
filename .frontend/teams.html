@@ -1,10 +1,65 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Equipos — DTFutbol</title>
+    <link rel="stylesheet" href="css/styles.css"/>
 </head>
 <body>
+<header class="nav">
+    <strong>DTFutbol · Área Técnica</strong>
+    <nav class="nav-links">
+        <a href="dashboard.html">Inicio</a>
+        <a href="profile.html">Mi Perfil</a>
+        <a href="teams.html">Equipos</a>
+        <a href="players.html">Plantilla</a>
+        <a href="trainings.html">Entrenamientos</a>
+        <a href="competition.html">Liga</a>
+        <a href="board.html">Pizarra</a>
+        <a href="#" id="logout-link">Salir</a>
+    </nav>
+</header>
 
+<main class="container">
+    <h1>Equipos de la Liga</h1>
+
+    <section class="card">
+        <div class="teams-toolbar">
+            <div class="field">
+                <label for="league-select">Competición / Liga</label>
+                <select id="league-select">
+                    <option value="benjamin-f7-montsia" selected>Benjamín Mixto · Montsià (F7)</option>
+                    <option value="alevin-f7" disabled>Alevín F7 (Próximamente)</option>
+                    <option value="amateur-f11" disabled>Amateur F11 (Próximamente)</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="my-team-select">Mi equipo asignado</label>
+                <select id="my-team-select">
+                    <option value="">Cargando equipos...</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="team-search">Buscar equipo</label>
+                <input id="team-search" type="search" placeholder="Ej: Alcanar, Amposta..." autocomplete="off"/>
+            </div>
+        </div>
+        <p id="my-team-hint" class="team-hint">
+            Tu equipo aparece destacado primero. Los rivales se muestran en modo solo lectura.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>Equipos participantes</h2>
+        <p id="teams-status">Cargando equipos y estadísticas...</p>
+        <div id="teams-list" class="grid"></div>
+    </section>
+</main>
+
+<script src="js/auth.js" defer></script>
+<script src="js/teams.js" defer></script>
 </body>
 </html>

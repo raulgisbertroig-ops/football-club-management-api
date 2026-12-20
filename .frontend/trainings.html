@@ -105,26 +105,46 @@
         <h2>Listado</h2>
         <div id="trainings-list" class="grid"></div>
     </section>
-    <dialog id="training-detail-modal" class="card">
-        <h2 id="modal-objective">Ficha técnica</h2>
-        <p id="modal-meta"></p>
+    <dialog id="training-detail-modal" class="sheet-modal">
+        <div class="sheet-header">
+            <span class="sheet-badge">Ficha Técnica · DTFutbol</span>
+            <h2 id="modal-objective">Ficha técnica</h2>
+            <p id="modal-meta" class="sheet-meta"></p>
+        </div>
 
-        <h3>Calentamiento</h3>
-        <p id="modal-warmUp"></p>
+        <div class="sheet-phases">
+            <section class="phase-box phase-warmup">
+                <h3>1. Calentamiento / Activación</h3>
+                <p id="modal-warmUp"></p>
+            </section>
 
-        <h3>Parte principal</h3>
-        <p id="modal-mainPart"></p>
+            <section class="phase-box phase-main">
+                <h3>2. Parte Principal</h3>
+                <p id="modal-mainPart"></p>
+            </section>
 
-        <h3>Vuelta a la calma</h3>
-        <p id="modal-coolDown"></p>
+            <section class="phase-box phase-cooldown">
+                <h3>3. Vuelta a la Calma</h3>
+                <p id="modal-coolDown"></p>
+            </section>
+        </div>
 
-        <h3>Material necesario</h3>
-        <p id="modal-equipment"></p>
+        <div class="sheet-extras">
+            <section class="extra-box">
+                <h3>Material necesario</h3>
+                <p id="modal-equipment"></p>
+            </section>
 
-        <h3>Consignas del entrenador</h3>
-        <p id="modal-coachingPoints"></p>
+            <section class="extra-box">
+                <h3>Consignas del entrenador</h3>
+                <p id="modal-coachingPoints"></p>
+            </section>
+        </div>
 
-        <button type="button" id="modal-close-btn">Cerrar ficha</button>
+        <div class="sheet-actions">
+            <button type="button" id="print-modal-btn" class="btn-secondary">Imprimir / PDF</button>
+            <button type="button" id="close-modal-btn">Cerrar ficha</button>
+        </div>
     </dialog>
 </main>
 <script src="js/auth.js" defer></script>
