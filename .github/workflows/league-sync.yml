@@ -1,0 +1,39 @@
+name: League Sync (Sat & Sun 22:00)
+
+on:
+  schedule:
+    # 21:00 UTC = 22:00 en horario de invierno en España (CET)
+    # (En horario de verano CEST, 21:00 UTC equivale a las 23:00; usa "0 20 * * 0,6" si quieres 22:00 en verano)
+    - cron: '0 21 * * 0,6'
+  # Permite lanzarlo a mano desde la pestaña Actions para probarlo cuando quieras
+  workflow_dispatch:
+
+jobs:
+  sync-league:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wake up Render server
+        run: |
+          curl -fsS --retry 10 --retry-delay 15 --retry-all-errors --max-time 60 \
+            https://footballclubmanagement-api-latest.onrender.com/actuator/health > /dev/null
+
+      - name: Authenticate and trigger league sync
+        env:
+          SYNC_USERNAME: ${{ secrets.SYNC_USERNAME }}
+          SYNC_PASSWORD: ${{ secrets.SYNC_PASSWORD }}
+        run: |
+          API_URL="https://footballclubmanagement-api-latest.onrender.com"
+
+          BODY=$(jq -n --arg u "$SYNC_USERNAME" --arg p "$SYNC_PASSWORD" '{username: $u, password: $p}')
+          TOKEN=$(curl -fsS --max-time 30 -X POST "$API_URL/api/auth/login" \
+            -H "Content-Type: application/json" \
+            -d "$BODY" | jq -r '.token')
+
+          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
+            echo "Error: no se pudo obtener el token JWT."
+            exit 1
+          fi
+
+          curl -fsS --max-time 180 -X POST "$API_URL/api/league-sync" \
+            -H "Authorization: Bearer $TOKEN"
