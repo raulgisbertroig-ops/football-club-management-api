@@ -1,61 +1,14 @@
-<!DOCTORTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Dashboard - Panel del Entrenador</title>
-<link rel="stylesheet" href="css/styles.css"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>DTFutbol</title>
 </head>
 <body>
-<header class="nav">
-    <strong>DTFutbol · Área Técnica</strong>
-    <nav class="nav-links">
-        <a href="dashboard.html">Inicio</a>
-        <a href="profile.html">Mi Perfil</a>
-        <a href="teams.html">Equipos</a>
-        <a href="players.html">Plantilla</a>
-        <a href="trainings.html">Entrenamientos</a>
-        <a href="competition.html">Liga</a>
-        <a href="dashboard.html">Pizarra</a>
-        <a href="#" id="logout-link">Salir</a>
-    </nav>
-</header>
-
-<main class="container">
-    <h1>Panel del Entrenador</h1>
-
-    <section class="card">
-        <h2>Contexto activo</h2>
-        <div class="field">
-            <label for="level-selector">Modalidad / Nivel de gestión</label>
-            <select id="level-selector"
-                    style="height: 50px; border-radius: 16px; padding: 0 16px; border: 1px solid var(--border-soft); background: var(--ceramic-input);">
-                <option value="BASE" selected>Fútbol Base - Benjamines (Fútbol 7 · Piloto)</option>
-                <option value="BASE" selected>Fútbol Base (Fútbol 8)</option>
-                <option value="AMATEUR">Fútbol Amateur (Fútbol 11)</option>
-                <option value="PRO" disabled>Fútbol Profesional (Próximamente)</option>
-            </select>
-        </div>
-    </section>
-
-    <div class="grid">
-        <article class="card">
-            <h2>Mis Equipos y Rivales</h2>
-            <p>Edita tu club, categoria, colores de equipación y ficha visual del equipo.</p>
-            <a href="teams.html" class="btn" style="margin-top: 14px; text-decoration: none;">Ver Clasificación</a>
-        </article>
-    </div>
-</main>
-
-<script src="js/auth.js" defer></script>
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-            if (typeof protectRoute === "function") protectRoute();
-        document.getElementById("logout-link").addEventListener("click", (e) => {
-            e.preventDefault();
-            if (typeof logout === 'function') logout();
-        });
-    });
+    const token = localStorage.getItem("dtfutbol_jwt");
+    window.location.replace(token ? "profile.html" : "index.html");
 </script>
 </body>
 </html>

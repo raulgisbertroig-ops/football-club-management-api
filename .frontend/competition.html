@@ -3,8 +3,142 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Liga y Clasificación - DTFutbol</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <title>Liga y Resultados — DTFutbol</title>
+    <link rel="stylesheet" href="css/styles.css"/>
+    <style>
+        .section-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .section-header-row h2 {
+            margin: 0;
+        }
+        /* Blindaje para que css/styles.css no estire botón ni desplegable */
+        .section-header-row button.sync-btn {
+            width: auto;
+            min-width: 0;
+            height: auto;
+            min-height: 0;
+            margin: 0;
+            padding: 9px 15px;
+            border-radius: 10px;
+            border: 1px solid #86c8ad;
+            background: #cdece0;
+            color: #134e3a;
+            font-weight: 700;
+            font-size: 0.86rem;
+            box-shadow: none;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .section-header-row button.sync-btn:hover:not(:disabled) {
+            background: #b7e4d2;
+        }
+        .section-header-row button.sync-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+        .section-header-row select.results-filter {
+            width: auto;
+            min-width: 170px;
+            height: auto;
+            min-height: 0;
+            margin: 0;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(44, 62, 80, 0.22);
+            background: #ffffff;
+            color: #1f2937;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+        .sync-feedback {
+            margin: 4px 0 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        .sync-feedback:empty {
+            display: none;
+        }
+        .sync-feedback.ok {
+            color: #134e3a;
+        }
+        .sync-feedback.err {
+            color: #991b1b;
+        }
+        .highlight-alcanar {
+            background: rgba(29, 78, 216, 0.1) !important;
+            font-weight: 700;
+        }
+        .results-source-note {
+            font-size: 0.82rem;
+            color: #6b7280;
+            margin: 2px 0 14px;
+        }
+        .round-block {
+            margin-bottom: 18px;
+        }
+        .round-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #134e3a;
+            background: rgba(205, 236, 224, 0.55);
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+        }
+        .match-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(44, 62, 80, 0.08);
+            font-size: 0.92rem;
+        }
+        .match-row.match-alcanar {
+            background: rgba(29, 78, 216, 0.08);
+            border-radius: 8px;
+            font-weight: 700;
+        }
+        .match-home { text-align: right; }
+        .match-away { text-align: left; }
+        .match-score {
+            min-width: 72px;
+            text-align: center;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(227, 219, 247, 0.7);
+            color: #1f2937;
+            font-size: 0.86rem;
+        }
+        .match-meta {
+            grid-column: 1 / -1;
+            text-align: center;
+            font-size: 0.77rem;
+            color: #6b7280;
+            margin-top: -4px;
+        }
+        @media (max-width: 640px) {
+            .match-row {
+                font-size: 0.82rem;
+                gap: 6px;
+                padding: 9px 6px;
+            }
+            .match-score {
+                min-width: 58px;
+                padding: 3px 8px;
+            }
+        }
+    </style>
 </head>
 <body>
 <header class="nav">
@@ -16,16 +150,22 @@
         <a href="players.html">Plantilla</a>
         <a href="trainings.html">Entrenamientos</a>
         <a href="competition.html">Liga</a>
-        <a href="dashboard.html">Pizarra</a>
+        <a href="board.html">Pizarra</a>
         <a href="#" id="logout-link">Salir</a>
     </nav>
 </header>
 
 <main class="container">
-    <h1>Liga y Clasificación</h1>
+    <h1>Liga y Resultados</h1>
 
-    <section class="card">
-        <h2>Tabla Clasificatoria - Benjamin F7 Montsià</h2>
+    <section class="card" id="standings-section">
+        <div class="section-header-row">
+            <h2>Tabla Clasificatoria — Benjamín F7 Montsià</h2>
+            <button type="button" class="sync-btn" id="sync-league-btn">
+                Sincronizar con cemontsia.cat
+            </button>
+        </div>
+        <p id="sync-feedback" class="sync-feedback"></p>
         <p id="standings-feedback">Cargando clasificación...</p>
 
         <div class="table-wrapper">
@@ -48,9 +188,21 @@
             </table>
         </div>
     </section>
+
+    <section class="card" id="results-section">
+        <div class="section-header-row">
+            <h2>Resultados por Jornada (Solo consulta)</h2>
+            <select id="round-filter" class="results-filter" aria-label="Filtrar por jornada">
+                <option value="ALL">Todas las jornadas</option>
+            </select>
+        </div>
+        <p id="results-source-note" class="results-source-note">Cargando resultados...</p>
+        <div id="results-list"></div>
+    </section>
 </main>
 
 <script src="js/auth.js" defer></script>
 <script src="js/competition.js" defer></script>
+<script src="js/nav.js" defer></script>
 </body>
 </html>

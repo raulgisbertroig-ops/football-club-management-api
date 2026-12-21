@@ -3,65 +3,210 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>DTFutbol — Área Técnica</title>
+    <title>DTFutbol — Inicio de Sesión</title>
     <link rel="stylesheet" href="css/styles.css"/>
+    <style>
+        .auth-shell {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        .auth-brand {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .auth-brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(205, 236, 224, 0.8);
+            color: #0f3829;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .auth-brand h1 {
+            margin: 0 0 6px;
+            font-size: 1.85rem;
+            letter-spacing: -0.02em;
+        }
+        .auth-brand p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-secondary, #5d6370);
+        }
+        .session-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            background: rgba(205, 236, 224, 0.55);
+            border: 1px solid rgba(15, 56, 41, 0.12);
+            font-size: 0.82rem;
+            color: #0f3829;
+            font-weight: 600;
+        }
+        .session-banner a {
+            color: #0f3829;
+            font-weight: 800;
+            text-decoration: underline;
+        }
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 5px;
+            margin-bottom: 20px;
+            border-radius: 999px;
+            background: rgba(82, 72, 98, 0.08);
+        }
+        .auth-tabs button.auth-tab {
+            width: 100%;
+            min-width: 0;
+            min-height: 40px;
+            margin: 0;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary, #5d6370);
+            font-size: 0.88rem;
+            font-weight: 700;
+            box-shadow: none;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .auth-tabs button.auth-tab:hover {
+            background: rgba(255, 255, 255, 0.55);
+            transform: none;
+            box-shadow: none;
+        }
+        .auth-tabs button.auth-tab.is-active {
+            background: #ffffff;
+            color: #0f3829;
+            box-shadow: 0 4px 12px rgba(82, 72, 98, 0.12);
+        }
+        .is-hidden {
+            display: none !important;
+        }
+        .field-v2-tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(227, 219, 247, 0.85);
+            color: #3f3856;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            vertical-align: middle;
+        }
+        .input-future:disabled {
+            opacity: 0.68;
+            cursor: not-allowed;
+        }
+        .auth-feedback {
+            margin: 12px 0 0;
+            font-size: 0.86rem;
+            font-weight: 600;
+            text-align: center;
+            color: #475569;
+        }
+        .auth-feedback:empty {
+            display: none;
+        }
+        .auth-feedback.is-ok {
+            color: #0f5132;
+        }
+        .auth-feedback.is-err {
+            color: #991b1b;
+        }
+        .auth-note {
+            margin: 10px 0 0;
+            font-size: 0.77rem;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.4;
+        }
+    </style>
 </head>
 <body>
 <main class="container auth-shell">
-    <div class="auth-minimal">
-        <header class="brand-header">
-            <div class="brand-crest" aria-hidden="true">
-                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="4" y="9" width="40" height="30" rx="5" stroke="currentColor" stroke-width="2"/>
-                    <line x1="24" y1="9" x2="24" y2="39" stroke="currentColor" stroke-width="1.8"/>
-                    <circle cx="24" cy="24" r="5.5" stroke="currentColor" stroke-width="1.8"/>
-                    <circle cx="24" cy="24" r="1.4" fill="currentColor"/>
-                    <path d="M4 17H10.5V31H4" stroke="currentColor" stroke-width="1.8"/>
-                    <path d="M44 17H37.5V31H44" stroke="currentColor" stroke-width="1.8"/>
-                </svg>
+    <section class="card auth-card">
+        <div class="auth-brand">
+            <span class="auth-brand-badge">Área Técnica · Entrenadores</span>
+            <h1>DTFutbol</h1>
+            <p>Accede con tu cuenta o crea una nueva para empezar.</p>
+        </div>
+
+        <!-- Solo visible si ya hay una sesión activa -->
+        <div id="session-banner" class="session-banner is-hidden">
+            <span>Sesión activa</span>
+            <a href="profile.html">Volver a Mi Perfil →</a>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Acceso a DTFutbol">
+            <button type="button" class="auth-tab is-active" data-auth-tab="login" role="tab" aria-selected="true">
+                Iniciar sesión
+            </button>
+            <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">
+                Crear cuenta
+            </button>
+        </div>
+
+        <!-- Entrar en la app -->
+        <form id="login-form">
+            <div class="field">
+                <label for="username">Usuario</label>
+                <input id="username" name="username" type="text" autocomplete="username" placeholder="Ej: coach.test" required/>
             </div>
-            <h1 class="brand-title">DTFutbol</h1>
-            <p class="brand-tagline">Área Técnica · Dirección de Equipos</p>
-        </header>
-
-        <section class="card auth-card">
-            <div class="auth-tabs" role="tablist" aria-label="Acceso de entrenador">
-                <button type="button" class="auth-tab is-active" data-auth-tab="login" role="tab" aria-selected="true">
-                    Iniciar sesión
-                </button>
-                <button type="button" class="auth-tab" data-auth-tab="register" role="tab" aria-selected="false">
-                    Crear cuenta
-                </button>
+            <div class="field">
+                <label for="password">Contraseña</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required/>
             </div>
+            <button type="submit">Entrar</button>
+            <p id="login-feedback" class="auth-feedback"></p>
+        </form>
 
-            <form id="login-form" class="auth-panel">
-                <div class="field">
-                    <label for="username">Usuario</label>
-                    <input id="username" name="username" type="text" autocomplete="username" placeholder="Ej: raul.coach" required/>
-                </div>
-                <div class="field">
-                    <label for="password">Contraseña</label>
-                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" required/>
-                </div>
-                <button type="submit">Entrar</button>
-            </form>
-
-            <form id="register-form" class="auth-panel is-hidden">
-                <div class="field">
-                    <label for="reg-username">Nuevo usuario</label>
-                    <input id="reg-username" name="username" type="text" autocomplete="username" placeholder="Ej: raul.benjamin" required/>
-                </div>
-                <div class="field">
-                    <label for="reg-password">Contraseña</label>
-                    <input id="reg-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required/>
-                </div>
-                <button type="submit">Crear cuenta</button>
-                <p id="form-feedback"></p>
-            </form>
-        </section>
-    </div>
+        <!-- Crear cuenta nueva (funcional con usuario y contraseña; correo previsto para v2.0) -->
+        <form id="register-form" class="is-hidden">
+            <div class="field">
+                <label for="reg-username">Usuario</label>
+                <input id="reg-username" name="username" type="text" autocomplete="username" placeholder="Ej: raul.alcanar" required/>
+            </div>
+            <div class="field">
+                <label for="reg-password">Contraseña</label>
+                <input id="reg-password" name="password" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required/>
+            </div>
+            <div class="field">
+                <label for="reg-email">Correo electrónico <span class="field-v2-tag">v2.0</span></label>
+                <input id="reg-email" class="input-future" name="email" type="email" placeholder="Disponible en v2.0 (añádelo en Mi Perfil)" disabled/>
+            </div>
+            <button type="submit">Crear cuenta</button>
+            <p id="form-feedback" class="auth-feedback"></p>
+            <p class="auth-note">
+                En v1.0 tu cuenta se crea con usuario y contraseña; el registro y verificación por correo llegarán en la versión 2.0.
+            </p>
+        </form>
+    </section>
 </main>
 
 <script src="js/auth.js" defer></script>
+<script src="js/nav.js" defer></script>
 </body>
 </html>

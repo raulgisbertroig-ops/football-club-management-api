@@ -1,22 +1,86 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil - DTFutbol</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mi Perfil — DTFutbol</title>
+    <link rel="stylesheet" href="css/styles.css"/>
+    <style>
+        /* Oculta el cuadro nativo "Seleccionar archivo" dejando clicable el círculo */
+        #photo-file.sr-only-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        .profile-avatar-row {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .avatar-upload {
+            position: relative;
+            width: 92px;
+            height: 92px;
+            flex: 0 0 92px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            display: block;
+            border: 3px solid #ffffff;
+            box-shadow: 0 8px 20px -8px rgba(82, 72, 98, 0.35);
+            background: linear-gradient(135deg, #cdece0, #e3dbf7);
+        }
+        .avatar-upload img.avatar-preview {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            border: none;
+            box-shadow: none;
+        }
+        .avatar-overlay {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 5px 4px;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(15, 56, 41, 0.72);
+        }
+        .avatar-upload.has-photo .avatar-overlay {
+            display: none;
+        }
+        .avatar-meta strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        .avatar-meta p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
 </head>
 <body>
-<header class="class">
+<header class="nav">
     <strong>DTFutbol · Área Técnica</strong>
     <nav class="nav-links">
-        <a href="dashboard.html">Inicio</a>
+        <a href="profile.html">Mi Perfil</a>
         <a href="teams.html">Equipos</a>
         <a href="players.html">Plantilla</a>
         <a href="trainings.html">Entrenamientos</a>
         <a href="competition.html">Liga</a>
         <a href="board.html">Pizarra</a>
-        <a href="profile.html">Mi Perfil</a>
         <a href="#" id="logout-link">Salir</a>
     </nav>
 </header>
@@ -24,6 +88,7 @@
 <main class="container">
     <h1>Configuración del Entrenador</h1>
 
+    <!-- 1. Datos personales y foto de perfil -->
     <section class="card">
         <h2>Perfil personal y deportivo</h2>
         <form id="profile-form">
@@ -42,19 +107,19 @@
             <div class="grid">
                 <div class="field">
                     <label for="firstName">Nombre</label>
-                    <input id="firstName" type="text" placeholder="Nombre"/>
+                    <input id="firstName" type="text" placeholder="Ej: Raül"/>
                 </div>
                 <div class="field">
-                    <label for="lastName">Apellido</label>
-                    <input id="lastName" type="text" placeholder="Apellido"/>
+                    <label for="lastName">Apellidos</label>
+                    <input id="lastName" type="text" placeholder="Ej: Gisbert Roig"/>
                 </div>
                 <div class="field">
                     <label for="birthDate">Fecha de nacimiento</label>
-                    <input id="birthDate" type="date" placeholder="Fecha de nacimiento"/>
+                    <input id="birthDate" type="date"/>
                 </div>
                 <div class="field">
                     <label for="email">Correo electrónico</label>
-                    <input id="email" type="email" placeholder="ejemplo@club.es"/>
+                    <input id="email" type="email" placeholder="entrenador@club.com"/>
                 </div>
                 <div class="field">
                     <label for="city">Ciudad</label>
@@ -65,26 +130,25 @@
                     <select id="teamId"></select>
                 </div>
                 <div class="field">
-                    <label for="licenseLevel">Titulación / Licencia/</label>
+                    <label for="licenseLevel">Titulación / Licencia</label>
                     <select id="licenseLevel">
                         <option value="">Seleccionar licencia...</option>
                         <option value="MONITOR">Monitor Fútbol Base</option>
                         <option value="UEFA_C">UEFA C / Nivel 1</option>
                         <option value="UEFA_B">UEFA B / Nivel 2</option>
-                        <option value="UEFA_C">UEFA A / Nivel 3</option>
+                        <option value="UEFA_A">UEFA A / Nivel 3</option>
                         <option value="UEFA_PRO">UEFA PRO</option>
                     </select>
                 </div>
                 <div class="field">
                     <label for="preferredFormation">Sistema táctico favorito</label>
-                    <input id="preferredFormation" type="text" placeholder="Ej: 1-3-2-1 (F7) / 1-4-3-3 (F11)"/>
+                    <input id="preferredFormation" type="text" placeholder="Ej: 1-3-1-2 (F7) / 1-4-3-3 (F11)"/>
                 </div>
             </div>
 
             <div class="field">
                 <label for="bio">Filosofía de juego / Biografía corta</label>
-                <textarea id="bio" rows="3"
-                          placeholder="Ej: Entrenador de fútbol base enfocado en salida de balón y formación integral."></textarea>
+                <textarea id="bio" rows="3" placeholder="Ej: Entrenador de valores y respeto."></textarea>
             </div>
 
             <button type="submit">Guardar perfil</button>
@@ -92,6 +156,7 @@
         </form>
     </section>
 
+    <!-- 2. Trayectoria: equipos entrenados y títulos -->
     <section class="card">
         <h2>Trayectoria y Títulos</h2>
         <form id="achievement-form">
@@ -124,26 +189,28 @@
         <div id="achievements-list" class="grid" style="margin-top: 20px;"></div>
     </section>
 
+    <!-- 3. Seguridad: cambio de contraseña -->
     <section class="card">
         <h2>Cambiar contraseña</h2>
-    <form id="password-form">
-        <div class="grid">
-            <div class="field">
-                <label for="currentPassword">Contraseña actual</label>
-                <input id="currentPassword" type="password" required/>
+        <form id="password-form" autocomplete="off">
+            <div class="grid">
+                <div class="field">
+                    <label for="currentPassword">Contraseña actual</label>
+                    <input id="currentPassword" type="password" autocomplete="new-password" required/>
+                </div>
+                <div class="field">
+                    <label for="newPassword">Nueva contraseña</label>
+                    <input id="newPassword" type="password" minlength="6" autocomplete="new-password" required/>
+                </div>
             </div>
-            <div class="field">
-                <label for="newPassword">Nueva Contraseña</label>
-                <input id="newPassword" type="password" minlength="6" required/>
-            </div>
-        </div>
-        <button type="submit">Actualizar contraseña</button>
-        <p id="password-feedback"></p>
-    </form>
+            <button type="submit">Actualizar contraseña</button>
+            <p id="password-feedback"></p>
+        </form>
     </section>
-    </main>
+</main>
 
 <script src="js/auth.js" defer></script>
+<script src="js/nav.js" defer></script>
 <script src="js/profile.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pizarra Táctica — DTFutbol</title>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    /* Ajuste compacto del contenedor de la pizarra */
+    .board-page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .board-page-header h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    }
+    .board-card {
+      padding: 12px;
+    }
+
+    /* Escenario del campo + controles flotantes */
+    .board-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      background: #26633e;
+    }
+    .board-canvas-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18);
+      background: #26633e;
+    }
+    #tactical-board {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1200 / 720;
+      touch-action: none;
+      cursor: grab;
+    }
+    #tactical-board.drawing {
+      cursor: crosshair;
+    }
+    #tactical-board.dragging {
+      cursor: grabbing;
+    }
+
+    /* Modo pantalla completa (nativo + respaldo CSS) */
+    .board-stage:fullscreen,
+    .board-stage.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #1a472c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 0;
+    }
+    .board-stage:fullscreen .board-canvas-wrap,
+    .board-stage.is-fullscreen .board-canvas-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+      background: transparent;
+    }
+    .board-stage:fullscreen #tactical-board,
+    .board-stage.is-fullscreen #tactical-board {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      aspect-ratio: 1200 / 720;
+      border-radius: 10px;
+    }
+
+    /* Blindaje frente a estilos globales de css/styles.css */
+    .board-stage button {
+      width: auto;
+      min-width: 0;
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      box-shadow: none;
+      background-image: none;
+      text-transform: none;
+      letter-spacing: normal;
+      line-height: 1.2;
+    }
+    .board-stage input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+      flex: 0 0 16px;
+      accent-color: #1d4ed8;
+      cursor: pointer;
+    }
+    .board-stage select.board-select {
+      width: auto;
+      min-width: 112px;
+      max-width: 100%;
+      height: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(44, 62, 80, 0.22);
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Botonera flotante mínima en esquina superior derecha */
+    .board-fab-bar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .board-stage .board-fab-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .board-stage .board-fab-btn:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+    .board-stage .board-fab-btn[aria-expanded="true"] {
+      background: #1d4ed8;
+      border-color: #93c5fd;
+    }
+    .board-stage .tool-chip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(29, 78, 216, 0.92);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .board-stage .tool-chip.visible {
+      display: inline-flex;
+    }
+
+    /* Menú desplegable estilo Chrome (⋮) */
+    .board-menu {
+      display: none;
+      position: absolute;
+      top: 56px;
+      right: 10px;
+      z-index: 30;
+      width: min(360px, calc(100% - 20px));
+      max-height: calc(100% - 68px);
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.97);
+      color: #1f2937;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(10px);
+      padding: 12px;
+    }
+    .board-menu.open {
+      display: block;
+    }
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+    }
+    .menu-header strong {
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+    .board-stage .menu-close-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 8px;
+      border: none;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .board-stage .menu-close-btn:hover {
+      background: #e2e8f0;
+    }
+    .menu-section {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .menu-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .group-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tool-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .board-stage .tool-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(44, 62, 80, 0.18);
+      background: #ffffff;
+      color: #1f2937;
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .board-stage .tool-btn:hover {
+      background: #ede9fe;
+    }
+    .board-stage .tool-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+    .board-stage .tool-btn.accent {
+      background: #cdece0;
+      border-color: #86c8ad;
+      color: #134e3a;
+    }
+    .board-stage .tool-btn.danger {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .board-stage .color-dot {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(15, 23, 42, 0.3);
+      cursor: pointer;
+    }
+    .board-stage .color-dot.active {
+      outline: 2.5px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    .board-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .board-stage .tab-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .board-stage .tab-btn.active {
+      background: #134e3a;
+      color: #ffffff;
+      border-color: #134e3a;
+    }
+    .palette-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 10px;
+      padding: 9px;
+    }
+    .palette-panel.active {
+      display: flex;
+    }
+    .inline-pair {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .inline-pair .mini-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .chk-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    /* Pie minimalista opcional */
+    .board-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 640px) {
+      .board-menu {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        max-height: 70vh;
+      }
+      .board-stage .board-fab-btn {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header class="nav">
+  <strong>DTFutbol · Área Técnica</strong>
+  <nav class="nav-links">
+    <a href="dashboard.html">Inicio</a>
+    <a href="profile.html">Mi Perfil</a>
+    <a href="teams.html">Equipos</a>
+    <a href="players.html">Plantilla</a>
+    <a href="trainings.html">Entrenamientos</a>
+    <a href="competition.html">Liga</a>
+    <a href="board.html">Pizarra</a>
+    <a href="#" id="logout-link">Salir</a>
+  </nav>
+</header>
+
+<main class="container">
+  <div class="board-page-header">
+    <h1>Pizarra Táctica</h1>
+  </div>
+
+  <section class="card board-card">
+    <div class="board-stage" id="board-stage">
+      <div class="board-canvas-wrap">
+        <canvas id="tactical-board" width="1200" height="720"></canvas>
+      </div>
+
+      <!-- Controles mínimos siempre visibles (esquina superior derecha) -->
+      <div class="board-fab-bar">
+        <button type="button" class="tool-chip" id="active-tool-chip" title="Volver a mover fichas">
+          ✕ Volver a Mover
+        </button>
+        <button type="button" class="board-fab-btn" id="btn-fullscreen" title="Pantalla completa" aria-label="Pantalla completa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+          </svg>
+        </button>
+        <button type="button" class="board-fab-btn" id="btn-menu-toggle" title="Personalizar y opciones" aria-label="Personalizar pizarra" aria-expanded="false" aria-controls="board-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5" r="2.2"/>
+            <circle cx="12" cy="12" r="2.2"/>
+            <circle cx="12" cy="19" r="2.2"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Menú desplegable de personalización (oculto al abrir la página) -->
+      <aside class="board-menu" id="board-menu" aria-label="Opciones de la pizarra">
+        <div class="menu-header">
+          <strong>Personalizar pizarra</strong>
+          <button type="button" class="menu-close-btn" id="btn-menu-close" aria-label="Cerrar menú">×</button>
+        </div>
+
+        <!-- Campo y visualización -->
+        <div class="menu-section">
+          <span class="group-label">Campo</span>
+          <div class="tool-row" style="margin-bottom: 8px;">
+            <button type="button" class="tool-btn active" id="mode-f7">F7</button>
+            <button type="button" class="tool-btn" id="mode-f11">F11</button>
+            <button type="button" class="tool-btn" id="mode-half">Medio campo</button>
+          </div>
+
+          <span class="group-label">Mostrar en fichas</span>
+          <div class="tool-row" style="margin-bottom: 8px;">
+            <button type="button" class="tool-btn active" id="label-number">Dorsal</button>
+            <button type="button" class="tool-btn" id="label-name">Nombre</button>
+            <button type="button" class="tool-btn" id="label-both">Dorsal + Nombre</button>
+          </div>
+
+          <div class="chk-row">
+            <label class="chk-label"><input type="checkbox" id="chk-grid"/> Cuadrícula</label>
+            <label class="chk-label"><input type="checkbox" id="chk-snap"/> Ajuste magnético</label>
+          </div>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div class="menu-section">
+          <span class="group-label">Acciones</span>
+          <div class="tool-row">
+            <button type="button" class="tool-btn active" id="btn-tool-move" data-tool="move">Mover / Sel.</button>
+            <button type="button" class="tool-btn" id="btn-undo">Deshacer</button>
+            <button type="button" class="tool-btn danger" id="btn-delete-selected">Borrar sel.</button>
+            <button type="button" class="tool-btn" id="btn-save-draft">Guardar</button>
+            <button type="button" class="tool-btn" id="btn-reset">Reiniciar</button>
+            <button type="button" class="tool-btn accent" id="btn-export">PNG</button>
+          </div>
+        </div>
+
+        <!-- Pestañas de simbología -->
+        <div class="menu-section">
+          <div class="board-tabs">
+            <button type="button" class="tab-btn active" data-tab="tokens">Fichas</button>
+            <button type="button" class="tab-btn" data-tab="lines">Flechas</button>
+            <button type="button" class="tab-btn" data-tab="equip">Material</button>
+          </div>
+
+          <!-- Panel 1: Fichas y BD -->
+          <div class="palette-panel active" id="panel-tokens">
+            <div class="inline-pair">
+              <span class="mini-label">Local:</span>
+              <select id="home-color" class="board-select" aria-label="Color local"></select>
+              <span class="mini-label">Rival:</span>
+              <select id="away-color" class="board-select" aria-label="Color rival"></select>
+            </div>
+
+            <div class="inline-pair">
+              <span class="mini-label">Equipo BD:</span>
+              <select id="team-select" class="board-select" aria-label="Seleccionar equipo" style="flex: 1;">
+                <option value="">Cargando equipos...</option>
+              </select>
+            </div>
+            <div class="tool-grid-2">
+              <button type="button" class="tool-btn accent" id="btn-load-home">Cargar Local</button>
+              <button type="button" class="tool-btn" id="btn-load-away">Cargar Rival</button>
+            </div>
+
+            <span class="group-label" style="margin: 2px 0 0;">Añadir elemento</span>
+            <div class="tool-row">
+              <button type="button" class="tool-btn" data-add-token="home">+ Local</button>
+              <button type="button" class="tool-btn" data-add-token="away">+ Rival</button>
+              <button type="button" class="tool-btn" data-add-token="home-gk">+ POR L</button>
+              <button type="button" class="tool-btn" data-add-token="away-gk">+ POR R</button>
+              <button type="button" class="tool-btn" data-add-ball="true">+ Balón</button>
+            </div>
+          </div>
+
+          <!-- Panel 2: Flechas y líneas -->
+          <div class="palette-panel" id="panel-lines">
+            <div class="color-row" aria-label="Color de flecha y material">
+              <button type="button" class="color-dot active" data-color="#ffe066" style="background:#ffe066" title="Amarillo"></button>
+              <button type="button" class="color-dot" data-color="#dc2626" style="background:#dc2626" title="Rojo"></button>
+              <button type="button" class="color-dot" data-color="#1d4ed8" style="background:#1d4ed8" title="Azul"></button>
+              <button type="button" class="color-dot" data-color="#7c3aed" style="background:#7c3aed" title="Morado"></button>
+              <button type="button" class="color-dot" data-color="#38bdf8" style="background:#38bdf8" title="Cian"></button>
+              <button type="button" class="color-dot" data-color="#f97316" style="background:#f97316" title="Naranja"></button>
+              <button type="button" class="color-dot" data-color="#16a34a" style="background:#16a34a" title="Verde"></button>
+              <button type="button" class="color-dot" data-color="#ffffff" style="background:#ffffff" title="Blanco"></button>
+              <button type="button" class="color-dot" data-color="#111827" style="background:#111827" title="Negro"></button>
+            </div>
+
+            <div class="tool-grid-2">
+              <button type="button" class="tool-btn" data-tool="solid">→ Continua</button>
+              <button type="button" class="tool-btn" data-tool="dashed">⇢ Discontinua</button>
+              <button type="button" class="tool-btn" data-tool="wavy">~ Ondulada</button>
+              <button type="button" class="tool-btn" data-tool="zigzag">⌇ Zigzag</button>
+              <button type="button" class="tool-btn" data-tool="dotdash">-·- Punto-raya</button>
+              <button type="button" class="tool-btn" data-tool="dotted">··· Punteada</button>
+              <button type="button" class="tool-btn" data-tool="plain">— Línea lisa</button>
+              <button type="button" class="tool-btn" data-tool="attack">⇒ ATAQUE</button>
+              <button type="button" class="tool-btn" data-tool="measure">↔ Cota (m)</button>
+              <button type="button" class="tool-btn danger" id="btn-clear-lines">Limpiar flechas</button>
+            </div>
+          </div>
+
+          <!-- Panel 3: Material -->
+          <div class="palette-panel" id="panel-equip">
+            <span class="group-label" style="margin-bottom: 2px;">Pulsa para añadir (usa el color de Flechas)</span>
+            <div class="tool-grid-2">
+              <button type="button" class="tool-btn" data-add-equip="cone">Cono</button>
+              <button type="button" class="tool-btn" data-add-equip="disc">Seta</button>
+              <button type="button" class="tool-btn" data-add-equip="pole">Pica</button>
+              <button type="button" class="tool-btn" data-add-equip="ladder">Escalera</button>
+              <button type="button" class="tool-btn" data-add-equip="hurdle">Valla</button>
+              <button type="button" class="tool-btn" data-add-equip="ring">Aro</button>
+              <button type="button" class="tool-btn" data-add-equip="goal">Mini-portería</button>
+              <button type="button" class="tool-btn" data-add-equip="flag">Banderín</button>
+              <button type="button" class="tool-btn" data-add-equip="dummy">Barrera</button>
+              <button type="button" class="tool-btn" data-add-ball="true">Balón</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="board-footer">
+      <span id="board-status">Pulsa <strong>⋮</strong> arriba a la derecha para abrir las opciones. Doble clic en una ficha para editar dorsal o nombre.</span>
+      <span><strong>Supr</strong> borra el elemento seleccionado.</span>
+    </div>
+  </section>
+</main>
+
+<script src="js/auth.js" defer></script>
+<script src="js/board-symbols.js" defer></script>
+<script src="js/board.js" defer></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const stage = document.getElementById("board-stage");
+    const menu = document.getElementById("board-menu");
+    const toggleBtn = document.getElementById("btn-menu-toggle");
+    const closeBtn = document.getElementById("btn-menu-close");
+    const fsBtn = document.getElementById("btn-fullscreen");
+    const chip = document.getElementById("active-tool-chip");
+    const moveBtn = document.getElementById("btn-tool-move");
+    const canvasEl = document.getElementById("tactical-board");
+
+    const openMenu = () => {
+      menu.classList.add("open");
+      toggleBtn.setAttribute("aria-expanded", "true");
+    };
+    const closeMenu = () => {
+      menu.classList.remove("open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    };
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (menu.classList.contains("open")) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    closeBtn.addEventListener("click", closeMenu);
+
+    // Cerrar menú al tocar el campo o fuera del menú
+    canvasEl.addEventListener("pointerdown", closeMenu);
+    document.addEventListener("click", (e) => {
+      if (menu.classList.contains("open") && !menu.contains(e.target) && !toggleBtn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    // Al elegir una herramienta de dibujo, cerrar menú y mostrar aviso para volver a Mover
+    document.querySelectorAll("[data-tool]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.tool !== "move") {
+          chip.textContent = `✕ ${btn.textContent.trim()} · Volver a Mover`;
+          chip.classList.add("visible");
+          closeMenu();
+        } else {
+          chip.classList.remove("visible");
+        }
+      });
+    });
+
+    // Al añadir fichas/material, board.js vuelve a modo mover: ocultamos el chip
+    document.querySelectorAll("[data-add-token], [data-add-ball], [data-add-equip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        chip.classList.remove("visible");
+      });
+    });
+
+    // Botón rápido para volver a mover sin reabrir el menú
+    chip.addEventListener("click", () => {
+      moveBtn.click();
+      chip.classList.remove("visible");
+    });
+
+    // Cerrar menú al guardar, reiniciar o descargar PNG
+    ["btn-save-draft", "btn-reset", "btn-export"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", closeMenu);
+    });
+
+    // Pantalla completa real (con respaldo CSS si el navegador la restringe)
+    fsBtn.addEventListener("click", () => {
+      if (document.fullscreenElement === stage) {
+        document.exitFullscreen().catch(() => {});
+        return;
+      }
+      if (stage.classList.contains("is-fullscreen")) {
+        stage.classList.remove("is-fullscreen");
+        return;
+      }
+      if (stage.requestFullscreen) {
+        stage.requestFullscreen().catch(() => stage.classList.add("is-fullscreen"));
+      } else {
+        stage.classList.add("is-fullscreen");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeMenu();
+        stage.classList.remove("is-fullscreen");
+      }
+    });
+  });
+</script>
+<script src="js/nav.js" defer></script>
+</body>
+</html>

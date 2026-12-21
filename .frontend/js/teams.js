@@ -139,7 +139,7 @@ function populateMyTeamSelector(selectEl, teams, myTeamId) {
     });
 }
 
-function renderTeams(container, statusEl, teams, myTeamId) {
+function renderTeams(container, statusEl, teams, myTeamId, searchQuery = "") {
     container.textContent = "";
 
     if (teams.length === 0) {
@@ -149,7 +149,7 @@ function renderTeams(container, statusEl, teams, myTeamId) {
 
     const cleanQuery = normalizeName(searchQuery);
     const filtered = cleanQuery
-        ? teams.filter((team) => normalizeName(team.name), includes(cleanQuery))
+        ? teams.filter((team) => normalizeName(team.name).includes(cleanQuery))
         : teams;
 
     if (filtered.length === 0) {
@@ -168,6 +168,10 @@ function renderTeams(container, statusEl, teams, myTeamId) {
         const posA = getStatsForTeam(a).position;
         const posB = getStatsForTeam(b).position;
         return (Number(posA) || 999) - (Number(posB) || 999);
+    });
+
+    sorted.forEach((team) => {
+        container.appendChild(createTeamCard(team, team.id === myTeamId));
     });
 }
 
